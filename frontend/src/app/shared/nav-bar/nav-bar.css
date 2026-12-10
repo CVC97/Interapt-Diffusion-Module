@@ -1,0 +1,396 @@
+/* The linear path as a line of stations: a gutter on the left holds the line and the markers, the rows sit beside it.
+   A row with a box can be opened; a locked row has no box. */
+
+/* stretched by the page grid: the nav's background and border reach from header to footer */
+:host {
+    display: block;
+}
+
+/* ── Sidebar container ─────────────────────────────────────────────────── */
+.nav-bar {
+    --nav-dock-height: 7rem;  /* the side dock at the bottom (shared/side-dock) */
+    display: flex;
+    flex-direction: column;
+    --nav-gutter: 38px;
+    --nav-indent: 0px;  /* sub-chapters: the row moves in, its marker and the line stay */
+    --nav-gap: 0.2rem;
+    height: 100%;
+    background: var(--bg-primary);
+    border-right: 2px solid var(--border-color);
+    z-index: 100;
+}
+
+/* inner: sticks below the header stripes and scrolls on its own if the viewport is too short */
+.nav-bar-container {
+    position: sticky;
+    top: var(--header-lines-height);
+    max-height: calc(100dvh - var(--header-lines-height) - var(--nav-dock-height));
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--nav-gap);
+    padding: 1.5rem 1.25rem 1.5rem 1.5rem;
+}
+
+.seg-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nav-gap);
+}
+
+/* ── Rows: Startseite, segments, Abschluss ─────────────────────────────── */
+.nav-row {
+    position: relative;
+    width: calc(100% - var(--nav-gutter) - var(--nav-indent));
+    margin-left: calc(var(--nav-gutter) + var(--nav-indent));
+    padding: 0.6rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: min(5px, var(--radius-max));
+    background: transparent;
+    color: var(--nav-locked);
+    cursor: default;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: left;
+    overflow-wrap: break-word;
+    hyphens: manual;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.nav-row--open {
+    border-color: var(--row-edge);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.nav-row--endpoint.nav-row--open {
+    font-weight: 600;
+}
+
+.nav-row--open:hover {
+    background: var(--card-bg);
+    border-color: var(--text-primary);
+}
+
+/* no transform here: it would move the row's marker and its piece of the line too */
+.nav-row--open:active {
+    background: var(--bg-primary);
+    transition: none; /* snaps down instantly */
+    touch-action: manipulation;
+}
+
+/* current segment or endpoint: inverted, non-interactive */
+.nav-row--active,
+.nav-row--active:hover {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-primary);
+    font-weight: 700;
+    pointer-events: none;
+}
+
+/* sub-chapter: indented and smaller, with a dot on the line */
+.nav-row--sub,
+.nav-row--sub + .seg-dropdown {
+    --nav-indent: 0.85rem;
+}
+
+.nav-row--sub {
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+    font-size: 0.95rem;
+}
+
+/* ── Markers ───────────────────────────────────────────────────────────── */
+.nav-marker {
+    position: absolute;
+    z-index: 1;
+    left: calc(var(--nav-gutter) * -1 - var(--nav-indent) + 1px);
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--rail-locked);
+    border-radius: 50%;
+    background: var(--bg-primary);
+    color: var(--nav-locked);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.nav-marker svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+.nav-row--sub .nav-marker {
+    left: calc(var(--nav-gutter) * -1 - var(--nav-indent) + 8px);
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+}
+
+.nav-row--open .nav-marker,
+.nav-row--active .nav-marker {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.nav-row--active .nav-marker {
+    box-shadow: 0 0 0 3px var(--row-edge);
+}
+
+/* ── The line: every row draws its own piece, dark up to the last row reached and through the open segment ── */
+.nav-row::after,
+.sub-btn::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--nav-gutter) * -1 - var(--nav-indent) + 14px);
+    top: -0.7rem;   /* bridges the gaps and borders up to the piece above */
+    bottom: 0;
+    width: 2px;
+    background: var(--rail-locked);
+}
+
+.nav-row--open::after,
+.nav-row--active::after,
+.sub-btn::after {
+    background: var(--text-primary);
+}
+
+/* the open segment's line reaches the next station, also a locked one: dark down to its marker, which hides the change */
+.seg-dropdown + .nav-row:not(.nav-row--open)::after {
+    background: linear-gradient(var(--text-primary) 50%, var(--rail-locked) 50%);
+}
+
+.seg-list:has(> .seg-dropdown:last-child) + .nav-row::after {
+    background: var(--text-primary);
+}
+
+.nav-row--first::after {
+    top: 50%;
+}
+
+.nav-row--last::after {
+    bottom: 50%;
+}
+
+/* ── Sub-pages of the current segment ──────────────────────────────────── */
+.seg-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0 0 0 calc(var(--nav-gutter) + var(--nav-indent));
+    padding: 0.15rem 0 0.35rem;
+}
+
+.sub-btn {
+    position: relative;
+    width: 100%;
+    padding: 0.3rem 0.5rem 0.3rem 0.75rem;
+    border: 2px solid transparent; /* the active row's outline must not shift the label */
+    border-radius: min(4px, var(--radius-max));
+    background: transparent;
+    color: var(--nav-locked);
+    cursor: default;
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    text-align: left;
+    text-wrap: balance;     /* no single word alone on the second line */
+    overflow-wrap: break-word;
+    hyphens: manual;
+    transition: background 0.12s, color 0.12s;
+}
+
+/* the line takes the row's 2px border into account */
+.sub-btn::after {
+    left: calc(var(--nav-gutter) * -1 - var(--nav-indent) + 13px);
+    bottom: -0.25rem;
+}
+
+.sub-btn--open {
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.sub-btn--open:hover {
+    background: var(--text-primary);
+    color: var(--card-bg);
+}
+
+.sub-btn--open:active {
+    background: var(--row-edge);
+    color: var(--text-primary);
+    transition: none; /* snaps down instantly */
+    touch-action: manipulation;
+}
+
+.sub-btn--active,
+.sub-btn--active:hover,
+.sub-btn--active:active {
+    border-color: var(--button-border-color);
+    background: transparent;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ── Keyboard focus ────────────────────────────────────────────────────── */
+.nav-row:focus-visible,
+.sub-btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+/* ── Responsive: sidebar becomes a slide-in drawer on narrow screens ───── */
+.nav-backdrop {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .nav-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100dvh;
+        width: min(85vw, 360px);
+        z-index: 1001;
+        transform: translateX(-100%);
+        visibility: hidden;
+        /* delay hiding until the slide-out has finished */
+        transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    }
+
+    .nav-bar--open {
+        transform: none;
+        visibility: visible;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+        transition: transform 0.25s ease, visibility 0s;
+    }
+
+    .nav-bar-container {
+        position: static;
+        height: 100%;
+        max-height: none;
+        padding: 1.25rem;
+    }
+
+    .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.45);
+    }
+}
+
+/* ── Design M (styles_design_m.css): the line, markers and open rows in navy instead of the text colour; the
+      current row as M's chosen filter: a light fill with a navy edge on the left, not an inverted block ── */
+:host-context([data-design="m"]) .nav-bar {
+    --text-primary: var(--m-blau);
+}
+
+:host-context([data-design="m"]) .nav-row--open {
+    border-color: transparent;
+}
+
+:host-context([data-design="m"]) .nav-row--open:hover {
+    background: #f5f6f8;
+    border-color: transparent;
+}
+
+:host-context([data-design="m"]) .nav-row--active,
+:host-context([data-design="m"]) .nav-row--active:hover {
+    background: var(--m-auswahl);
+    border-color: transparent;
+    box-shadow: inset 3px 0 0 var(--m-blau);
+    color: var(--m-blau);
+}
+
+:host-context([data-design="m"]) .nav-row--active .nav-marker {
+    box-shadow: none;
+}
+
+:host-context([data-design="m"]) .sub-btn--open:hover {
+    background: var(--m-auswahl);
+    color: var(--m-blau);
+}
+
+:host-context([data-design="m"]) .sub-btn--active,
+:host-context([data-design="m"]) .sub-btn--active:hover,
+:host-context([data-design="m"]) .sub-btn--active:active {
+    border-color: transparent;
+    background: var(--m-auswahl);
+    box-shadow: inset 3px 0 0 var(--m-blau);
+}
+
+/* ── Design Classic (styles_design_classic.css): a plain list of links, as in a frame on the left. No line, no
+      markers, no boxes: open rows are blue underlined links, the current one bold black, locked ones grey ── */
+:host-context([data-design="classic"]) .nav-bar {
+    --nav-gutter: 0px;
+    border-right: 2px groove var(--classic-grey);
+}
+
+:host-context([data-design="classic"]) .nav-bar-container {
+    padding: 8px;
+}
+
+:host-context([data-design="classic"]) .nav-marker,
+:host-context([data-design="classic"]) .nav-row::after,
+:host-context([data-design="classic"]) .sub-btn::after {
+    display: none;
+}
+
+:host-context([data-design="classic"]) .nav-row,
+:host-context([data-design="classic"]) .sub-btn {
+    padding: 0.1em 0;
+    border: none;
+    background: none;
+    font-size: 1em;
+    line-height: normal;
+    transition: none;
+}
+
+:host-context([data-design="classic"]) .nav-row--open,
+:host-context([data-design="classic"]) .sub-btn--open,
+:host-context([data-design="classic"]) .nav-row--open:hover,
+:host-context([data-design="classic"]) .sub-btn--open:hover,
+:host-context([data-design="classic"]) .sub-btn--open:active {
+    color: var(--classic-link);
+    background: none;
+    text-decoration: underline;
+    font-weight: normal;
+}
+
+:host-context([data-design="classic"]) .nav-row--active,
+:host-context([data-design="classic"]) .nav-row--active:hover,
+:host-context([data-design="classic"]) .sub-btn--active,
+:host-context([data-design="classic"]) .sub-btn--active:hover,
+:host-context([data-design="classic"]) .sub-btn--active:active {
+    color: #000000;
+    background: none;
+    box-shadow: none;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+:host-context([data-design="classic"]) .seg-dropdown {
+    padding-left: 1.5em;
+}
+
+/* ── Design Barbie (styles_design_barbie.css): the line, markers and current row in deep pink ── */
+:host-context([data-design="barbie"]) .nav-bar {
+    --text-primary: var(--b-pink-deep);
+}

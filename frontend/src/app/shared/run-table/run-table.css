@@ -1,0 +1,64 @@
+.run-table {
+    margin: 1rem 0 1.5rem;
+    --summary-line: var(--border-soft);
+    --summary-text: var(--text-primary);
+    --summary-muted: var(--text-muted);
+}
+
+.run-table-scroll {
+    max-height: 22rem;
+    overflow: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: min(6px, var(--radius-max));
+    background: var(--card-bg);
+}
+
+.run-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--card-bg);
+}
+
+.run-table-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.run-table-delete,
+.run-table-restart {
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    background: none;
+    border: 1px solid var(--border-soft);
+    border-radius: min(4px, var(--radius-max));
+    padding: 0.15rem 0.5rem;
+    cursor: pointer;
+}
+
+.run-table-delete:hover,
+.run-table-restart:hover {
+    background: var(--quiet-fill-hover);
+}
+
+.run-table-empty {
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.run-table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}

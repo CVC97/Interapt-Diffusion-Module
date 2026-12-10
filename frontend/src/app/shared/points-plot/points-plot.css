@@ -1,0 +1,38 @@
+.points-plot {
+    margin: 1.5rem auto;
+    max-width: 560px;
+}
+
+.points-plot svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: min(8px, var(--radius-max));
+}
+
+/* fixed colours: the plot sits on the figures' white plate in every design and theme */
+.pp-grid { stroke: rgb(225, 227, 230); stroke-width: 1; }
+.pp-frame { fill: none; stroke: rgb(59, 59, 58); stroke-width: 1; }
+.pp-tick { fill: rgb(59, 59, 58); font: 12px "Segoe UI", Arial, sans-serif; }
+.pp-label { fill: rgb(21, 50, 104); font: 600 13px "Segoe UI", Arial, sans-serif; }
+.pp-point { fill: rgb(59, 59, 58); stroke: rgb(59, 59, 58); stroke-width: 1.5; }
+.pp-open { fill: white; }
+
+.pp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.pp-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* the legend sits on the page, not on the plot's plate: its markers follow the text colour */
+.pp-legend .pp-point { fill: currentColor; stroke: currentColor; }
+.pp-legend .pp-open { fill: none; }

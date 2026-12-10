@@ -1,0 +1,54 @@
+{
+  "name": "interapt-diffusion-module",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "test:learning": "ng test --watch=false --ts-config=tsconfig.learning-spec.json --include=src/app/shared/evaluation/multiple-choice-feedback.spec.ts --include=src/app/shared/evaluation/multiple-choice/multiple-choice.spec.ts --include=src/app/shared/evaluation/multiple-choice-image/multiple-choice-image.spec.ts --include=src/app/shared/evaluation/image-choice/image-choice.spec.ts --include=src/app/shared/evaluation/single-choice/single-choice.spec.ts --include=src/app/features/learning_features/learning-question-feedback.spec.ts --include=src/app/shared/evaluation/question-revision.spec.ts --include=src/app/core/services/results-tracking.spec.ts",
+    "serve:ssr:interapt-diffusion-module": "node dist/interapt-diffusion-module/server/server.mjs"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "packageManager": "npm@11.8.0",
+  "dependencies": {
+    "@angular/cdk": "^21.2.0",
+    "@angular/common": "^21.1.0",
+    "@angular/compiler": "^21.1.0",
+    "@angular/core": "^21.1.0",
+    "@angular/forms": "^21.1.0",
+    "@angular/platform-browser": "^21.1.0",
+    "@angular/platform-server": "^21.1.0",
+    "@angular/router": "^21.1.0",
+    "@angular/ssr": "^21.1.4",
+    "@types/katex": "^0.16.8",
+    "express": "^5.1.0",
+    "katex": "^0.18.4",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.1.4",
+    "@angular/cli": "^21.1.4",
+    "@angular/compiler-cli": "^21.1.0",
+    "@types/express": "^5.0.1",
+    "@types/node": "^20.17.19",
+    "jsdom": "^27.1.0",
+    "puppeteer": "^24.0.0",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}

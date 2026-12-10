@@ -1,0 +1,34 @@
+<div class="evaluation-container" [class]="containerId" [class.disabled]="isCorrect">    
+    <div class="evaluation-content">
+        <h3 class="evaluation-question" [innerHTML]="question"></h3>
+        @if (hasRevisedQuestion) {
+            <p role="status">Diese Aufgabe wurde überarbeitet. Ihre frühere Antwort wird nicht auf die neue Fassung übertragen. Bitte bearbeiten Sie die Aufgabe erneut.</p>
+        }
+        
+        <div class="evaluation-options">
+            <label class="evaluation-option" 
+                *ngFor="let option of shuffledOptions; let i = index"
+                [class.selected]="isSelected(option.value)">
+                <input 
+                    type="checkbox" 
+                    [name]="'element' + (i+1)" 
+                    [value]="option.value"
+                    [checked]="isSelected(option.value)"
+                    [disabled]="isCorrect"
+                    (change)="toggleSelection(option.value)">
+                <span>{{ option.label }}</span>
+            </label>
+        </div>
+        
+        <button class="eval-btn evaluation-submit-btn" (click)="evaluateAnswer()" [disabled]="isCorrect">
+            Auswerten
+        </button>
+        
+        <div class="evaluation-result" 
+             [class.show]="showResult" 
+             [class.correct]="isCorrect" 
+             [class.incorrect]="!isCorrect">
+            <p [innerHTML]="resultMessage"></p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,143 @@
+.home-intro {
+    font-size: 1.05rem;
+    /* max-width: 60rem; */
+}
+
+/* ── Path card ───────────────────────────────────────────────────────────── */
+.home-paths {
+    --path-accent: var(--uni-blau-3);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin: 3.5rem auto 3rem;
+    /* align-items: center; */
+}
+
+.path-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: 6px solid var(--path-accent);
+    border-radius: min(10px, var(--radius-max));
+    box-shadow: 0 2px 12px var(--shadow-color);
+    overflow: hidden;
+    text-align: left;
+    /* align-items: center; */
+}
+
+/* as on the decision pages: background and border take the card's colour on hover */
+.path-card {
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.path-card:hover,
+.path-card:focus-visible {
+    background: var(--surface-option-hover);
+    border-color: var(--path-accent);
+}
+
+.path-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.path-card-title {
+    margin: 0;
+    line-height: 1.3;
+    font-size: 1.35rem;
+    color: var(--text-primary);
+}
+
+.path-card-focus {
+    margin: 0.25rem 0 0.75rem;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* the same markers as in the nav bar: number, dot for a sub-chapter, icon */
+.path-card-steps {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+    line-height: 1.8;
+}
+
+.path-step {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.path-marker {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 2px solid var(--path-accent);
+    border-radius: 50%;
+    color: var(--path-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.path-marker svg {
+    display: block;
+    width: 0.85rem;
+    height: 0.85rem;
+    fill: currentColor;
+}
+
+.path-step--sub {
+    padding-left: 2rem;
+    font-size: 0.95rem;
+}
+
+.path-step--sub .path-marker {
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--path-accent);
+}
+
+/* the whole card is the link (the button is commented out in home.html) */
+a.path-card {
+    color: var(--text-primary);
+    font-weight: 400;
+    text-decoration: none;
+}
+
+a.path-card:focus-visible {
+    outline: 3px solid var(--uni-blau-3);
+    outline-offset: 3px;
+}
+
+/* the button at the card's bottom (commented out, see home.html)
+.path-card-btn,
+.path-card-btn:hover {
+    margin-top: auto;
+    width: 100%;
+    border: 3px solid var(--path-accent);
+} */
+
+/* ── Goal ────────────────────────────────────────────────────────────────── */
+.home-goal {
+    text-align: center;
+    margin: 0.5rem auto 2rem;
+    max-width: 60rem;
+    color: var(--text-secondary);
+}
+
+/* ── Design M (styles_design_m.css): the path card's accent is the design's navy, not CVC's light blue ── */
+:host-context([data-design="m"]) .home-paths {
+    --path-accent: var(--m-blau);
+}
+
+/* ── Design Classic (styles_design_classic.css): the path card's accent a plain grey rule ── */
+:host-context([data-design="classic"]) .home-paths {
+    --path-accent: var(--classic-grey);
+}

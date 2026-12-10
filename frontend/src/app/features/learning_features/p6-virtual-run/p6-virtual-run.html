@@ -1,0 +1,50 @@
+<div class="container">
+    <div class="card">
+        <h1>Virtueller Versuch ({{ page() }}/4)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Messung (1) und (2)</p> }
+            @case (2) { <p class="page-subheadline">Messung (3) und (4)</p> }
+            @case (3) { <p class="page-subheadline">Auswerten</p> }
+            @default { <p class="page-subheadline">Freie Simulation</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <div [innerHTML]="html['runText1a']"></div>
+                <div [innerHTML]="html['runText1b']"></div>
+                <app-diffusion-sim presetId="p6-run-1" />
+                <app-run-table [measurements]="[1, 2]" [deletable]="true" [restartable]="true" />
+            }
+
+            @if (page() === 2) {
+                <div [innerHTML]="html['runText2a']"></div>
+                <app-diffusion-sim presetId="p6-run-2" />
+                <app-run-table [measurements]="[3, 4]" [deletable]="true" />
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+            }
+
+            @if (page() === 3) {
+                <p [innerHTML]="html['runText3a']"></p>
+                <app-run-table [download]="true" />
+                <p [innerHTML]="html['runText3b']"></p>
+                <app-run-analysis />
+                <p [innerHTML]="html['runText3c']"></p>
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" [reference]="run.referenceD()"
+                    (answered)="onAnswered('question2', $event)" />
+            }
+
+            @if (page() === 4) {
+                <p [innerHTML]="html['runText4a']"></p>
+                <app-diffusion-sim presetId="p6-free" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()"
+                [disabled]="(page() === 1 && !gate('p6-run-1')) || (page() === 2 && !gate('p6-run-2'))">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

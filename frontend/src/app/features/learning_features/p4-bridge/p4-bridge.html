@@ -1,0 +1,48 @@
+<div class="container">
+    <div class="card">
+        <h1>Messprinzip ({{ page() }}/3)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Licht und Konzentration</p> }
+            @case (2) { <p class="page-subheadline">Die Messbrücke</p> }
+            @default { <p class="page-subheadline">Abgleichen</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <p [innerHTML]="html['bridgeText1a']"></p>
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['bridgeText1b']"></div>
+                </div>
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['bridgeText2a']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/p4_bridge/bruecke.svg" alt="Schaltbild der Wheatstoneschen Brücke: oben Widerstand R und Photowiderstand PW in Reihe, Licht fällt auf PW; unten das Potenziometer PO mit Schleifer; dazwischen der Strommesser A; Spannungsquelle 10 V" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['bridgeText2b']"></p>
+                </div>
+                <div [innerHTML]="html['bridgeText2c']"></div>
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+                <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
+            }
+
+            @if (page() === 3) {
+                <div [innerHTML]="html['bridgeText3a']"></div>
+                <app-diffusion-sim presetId="p4-bridge" />
+                <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['bridgeText3b']"></div>
+                </div>
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()" [disabled]="page() === 3 && !gate('p4-bridge')">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

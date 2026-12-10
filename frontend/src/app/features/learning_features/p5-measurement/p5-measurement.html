@@ -1,0 +1,40 @@
+<div class="container">
+    <div class="card">
+        <h1>Messstrategie ({{ page() }}/2)</h1>
+        @if (page() === 1) {
+            <p class="page-subheadline">Zwei Küvetten, zwei Stoppuhren</p>
+        } @else {
+            <p class="page-subheadline">Das Profil messen</p>
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <div [innerHTML]="html['measureText1a']"></div>
+                <div class="full-width-image-container">
+                    <img src="assets/images/p1_setup/zeitplan.svg" alt="Zeitplan: Küvette 1 wird bei 0 min geschichtet, Messung (1) bis 30 min, dann beiseitegestellt bis Messung (4) bei etwa 100 min. Küvette 2 wird bei etwa 35 min geschichtet, Messung (2) bis 65 min, Messung (3) bei etwa 75 min" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['measureText1b']"></p>
+                </div>
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['measureText1c']"></div>
+                </div>
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['measureText2a']"></p>
+                <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
+                <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
+                <p [innerHTML]="html['measureText2b']"></p>
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

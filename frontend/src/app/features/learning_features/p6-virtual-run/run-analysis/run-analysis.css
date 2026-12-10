@@ -1,0 +1,28 @@
+.run-analysis-zero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    margin: 1rem 0 0.5rem;
+}
+
+.run-analysis-zero p {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+.run-analysis-zero input {
+    width: 6rem;
+    padding: 0.35rem 0.5rem;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+    background: var(--surface-option);
+    border: 1px solid var(--border-soft);
+    border-radius: min(6px, var(--radius-max));
+}
+
+.run-analysis-hint {
+    font-style: italic;
+    color: var(--text-muted);
+}

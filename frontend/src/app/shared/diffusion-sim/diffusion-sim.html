@@ -1,0 +1,83 @@
+<div class="dsim">
+    <div class="sim-canvas-container dsim-canvases">
+        @for (view of views; track view) {
+            <canvas #canvas class="sim-canvas dsim-canvas" role="img"
+                [attr.aria-label]="viewLabel(view)"
+                [attr.width]="canvasSize(view)[0]" [attr.height]="canvasSize(view)[1]"
+                [style.flex]="canvasFlex(view)" [style.max-width.px]="canvasSize(view)[0] * 1.35"></canvas>
+        }
+    </div>
+
+    <!-- the panel: sliders, switches, readouts, buttons, hints (precession's layout, design_notes.md section 5) -->
+    <div class="sim-controls-panel sim-panel">
+        @if (sliders().length) {
+            <div class="sim-controls" [class.sim-controls--triples]="sliders().length >= 5">
+                @for (c of sliders(); track c.key) {
+                    <div class="sim-controls-group">
+                        <div class="sim-slider-label">
+                            <strong [innerHTML]="c.label + ': '"></strong>
+                            <output [innerHTML]="sliderText(c)"></output>
+                        </div>
+                        @if (c.key === 'height') {
+                            <div class="dsim-height">
+                                <button class="eval-btn dsim-step" type="button" [disabled]="failed()" (click)="nudge(-1)" aria-label="Eine Ablesestufe tiefer">−</button>
+                                <input class="sim-slider" type="range" [min]="c.min" [max]="c.max" [step]="c.step"
+                                    [value]="sliderValue(c.key)" [disabled]="failed()" [attr.aria-label]="c.label"
+                                    (input)="onSliderInput(c.key, $event)" (change)="onSliderChange(c.key, $event)">
+                                <button class="eval-btn dsim-step" type="button" [disabled]="failed()" (click)="nudge(1)" aria-label="Eine Ablesestufe höher">+</button>
+                            </div>
+                        } @else {
+                            <input class="sim-slider" type="range" [min]="c.min" [max]="c.max" [step]="c.step"
+                                [value]="sliderValue(c.key)" [disabled]="failed()" [attr.aria-label]="c.label"
+                                (input)="onSliderInput(c.key, $event)" (change)="onSliderChange(c.key, $event)">
+                        }
+                    </div>
+                }
+            </div>
+        }
+
+        @if (switches().length) {
+            <div class="sim-toolbar">
+                @for (c of switches(); track c.show) {
+                    <div class="sim-switch-container">
+                        <label class="sim-switch">
+                            <input type="checkbox" [checked]="isOn(c.show)" [disabled]="failed()" (change)="onSwitch(c.show, $event)">
+                            <span></span>
+                        </label>
+                        <span [innerHTML]="c.label"></span>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (readoutList().length) {
+            <div class="sim-readouts">
+                @for (r of readoutList(); track $index) {
+                    <span>{{ r }}</span>
+                }
+            </div>
+        }
+
+        <div class="sim-run-controls">
+            @for (c of buttons(); track c.label) {
+                <button class="eval-btn" [disabled]="failed()" (click)="onButton(c)">{{ c.label }}</button>
+            }
+            <button class="eval-btn" [disabled]="failed()" (click)="togglePause()">{{ paused() ? 'Weiter' : 'Pause' }}</button>
+            @if (resettable) {
+                <button class="eval-btn" [disabled]="failed()" (click)="reset()">Zurücksetzen</button>
+            }
+        </div>
+
+        <div class="sim-hints">
+            @if (message()) {
+                <p class="dsim-message" aria-live="polite">{{ message() }}</p>
+            }
+            @if (failed()) {
+                <p>Die Simulation kann in diesem Browser nicht angezeigt werden. Sie können trotzdem weitergehen.</p>
+            }
+            @if (config.gateHint && !gateReached) {
+                <p class="sim-gate-hint">{{ config.gateHint }}</p>
+            }
+        </div>
+    </div>
+</div>

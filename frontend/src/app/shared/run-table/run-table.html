@@ -1,0 +1,38 @@
+<div class="run-table">
+    @if (rows().length) {
+        <div class="run-table-scroll">
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        @for (c of columns; track c) { <th>{{ c }}</th> }
+                        @if (deletable) { <th><span class="visually-hidden">Löschen</span></th> }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (r of rows(); track r.id) {
+                        <tr>
+                            @for (cell of cells(r); track $index) { <td class="run-table-num">{{ cell }}</td> }
+                            @if (deletable) {
+                                <td><button class="run-table-delete" type="button" (click)="remove(r)"
+                                    [attr.aria-label]="'Messwert ' + cells(r).join(', ') + ' löschen'">Löschen</button></td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    } @else {
+        <p class="run-table-empty">Noch keine Messwerte notiert.</p>
+    }
+
+    @if (download || restartable) {
+        <div class="run-table-actions">
+            @if (download && rows().length) {
+                <button class="target-download-btn" type="button" (click)="downloadCsv()">↓ Messwerte als CSV</button>
+            }
+            @if (restartable) {
+                <button class="run-table-restart" type="button" (click)="restart()">Virtuellen Versuch neu beginnen</button>
+            }
+        </div>
+    }
+</div>

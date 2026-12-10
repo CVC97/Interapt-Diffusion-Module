@@ -1,0 +1,51 @@
+<div class="container">
+    <div class="card">
+        <h1>Diffusion im Teilchenbild ({{ page() }}/3)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Brownsche Bewegung</p> }
+            @case (2) { <p class="page-subheadline">Der Nettostrom</p> }
+            @default { <p class="page-subheadline">Wie weit in welcher Zeit?</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <p [innerHTML]="html['walkText1a']"></p>
+                <p [innerHTML]="html['walkText1b']"></p>
+                <app-diffusion-sim presetId="p2-walk" />
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['walkText1c']"></div>
+                </div>
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['walkText2a']"></p>
+                <app-diffusion-sim presetId="p2-flow" />
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['walkText2b']"></div>
+                </div>
+                <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
+            }
+
+            @if (page() === 3) {
+                <p [innerHTML]="html['walkText3a']"></p>
+                <!-- the prediction before the simulation that answers it (as precession's Erwartung) -->
+                <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
+                <p [innerHTML]="html['walkText3b']"></p>
+                <app-diffusion-sim presetId="p2-spread" />
+                <p [innerHTML]="html['walkText3c']"></p>
+                <app-question [questionId]="q.question6.questionId" [def]="q.question6" (answered)="onAnswered('question6', $event)" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <!-- released by the sub-page's simulation (SIM_PRESETS[…].gate), greyed out until then -->
+            <button class="btn" (click)="goForward()" [disabled]="!gate(embeds[page() - 1])">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

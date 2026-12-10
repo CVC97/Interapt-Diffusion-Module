@@ -1,0 +1,71 @@
+<div class="container">
+    <div class="card">
+        <h1>Ficksche Gesetze ({{ page() }}/4)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Fluss und Bilanz</p> }
+            @case (2) { <p class="page-subheadline">Die Lösung</p> }
+            @case (3) { <p class="page-subheadline">Das Profil im Zeitverlauf</p> }
+            @default { <p class="page-subheadline">Von der Steigung zu D</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <p [innerHTML]="html['fickText1a']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/p3_fick/schicht.svg" alt="Eine dünne waagerechte Schicht in der Küvette zwischen x und x + dx; oben tritt der Strom j(x) ein, unten j(x + dx) aus; darüber mehr, darunter weniger Farbstoff" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['fickText1b']"></p>
+                </div>
+                <p [innerHTML]="html['fickText1c']"></p>
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['fickText2a']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/p3_fick/erf.svg" alt="Graph der Fehlerfunktion erf(y) für y von 0 bis 2, steigt von 0 gegen 1; markiert: erf(y) = 0,5 bei y ungefähr 0,48" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['fickText2b']"></p>
+                </div>
+                <details class="spoiler">
+                    <summary class="spoiler-summary">Wie kommt man auf diese Lösung?</summary>
+                    <div class="spoiler-content" [innerHTML]="html['fickText2c']"></div>
+                </details>
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['fickText2d']"></div>
+                </div>
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+                <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
+            }
+
+            @if (page() === 3) {
+                <p [innerHTML]="html['fickText3a']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/p3_fick/profile.svg" alt="Drei Konzentrationsprofile c/c0 gegen u von minus 4 bis 4 mm: eine Stufe bei u = 0, dann zwei immer flachere S-Kurven, alle durch den Punkt u = 0, c/c0 = 0,5" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['fickText3b']"></p>
+                </div>
+                <p [innerHTML]="html['fickText3c']"></p>
+                <app-diffusion-sim presetId="p3-profile" />
+                <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
+                <app-question [questionId]="q.question6.questionId" [def]="q.question6" (answered)="onAnswered('question6', $event)" />
+            }
+
+            @if (page() === 4) {
+                <p [innerHTML]="html['fickText4a']"></p>
+                <app-question [questionId]="q.question7.questionId" [def]="q.question7" (answered)="onAnswered('question7', $event)" />
+                <app-question [questionId]="q.question8.questionId" [def]="q.question8" (answered)="onAnswered('question8', $event)" />
+                <p [innerHTML]="html['fickText4b']"></p>
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['fickText4c']"></div>
+                </div>
+                <app-question [questionId]="q.question9.questionId" [def]="q.question9" (answered)="onAnswered('question9', $event)" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()" [disabled]="page() === 3 && !gate('p3-profile')">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

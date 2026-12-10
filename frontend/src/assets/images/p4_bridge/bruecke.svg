@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+<defs><marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgb(21,50,104)"/></marker><marker id="arr-graph" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgb(59,59,58)"/></marker><marker id="arr-dye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgb(38,64,214)"/></marker><marker id="arr-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgb(253,166,66)"/></marker><marker id="arr-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgb(135,135,134)"/></marker></defs>
+<rect width="640" height="400" fill="white"/>
+<line x1="120.0" y1="110.0" x2="500.0" y2="110.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="120.0" y1="110.0" x2="120.0" y2="250.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="500.0" y1="110.0" x2="500.0" y2="250.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<rect x="180.0" y="99.0" width="70.0" height="22.0" rx="0" fill="white" fill-opacity="1" stroke="rgb(59,59,58)" stroke-width="2"/>
+<text x="215.0" y="88.0" fill="rgb(21,50,104)" font-size="20" font-style="italic" font-weight="normal" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">R</text>
+<rect x="370.0" y="99.0" width="70.0" height="22.0" rx="0" fill="white" fill-opacity="1" stroke="rgb(59,59,58)" stroke-width="2"/>
+<text x="401.0" y="88.0" fill="rgb(21,50,104)" font-size="18" font-style="normal" font-weight="bold" text-anchor="end" font-family="Helvetica, Arial, sans-serif">PW</text>
+<line x1="469.0" y1="40.0" x2="419.0" y2="92.0" stroke="rgb(253,166,66)" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-light)"/>
+<line x1="493.0" y1="52.0" x2="441.0" y2="98.0" stroke="rgb(253,166,66)" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-light)"/>
+<text x="475.0" y="32.0" fill="rgb(176,96,10)" font-size="15" font-style="normal" font-weight="normal" text-anchor="start" font-family="Helvetica, Arial, sans-serif">Licht</text>
+<line x1="120.0" y1="250.0" x2="500.0" y2="250.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<rect x="170.0" y="239.0" width="280.0" height="22.0" rx="0" fill="white" fill-opacity="1" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<text x="160.0" y="290.0" fill="rgb(21,50,104)" font-size="18" font-style="normal" font-weight="bold" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">PO</text>
+<line x1="340.0" y1="280.0" x2="340.0" y2="263.0" stroke="rgb(59,59,58)" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-graph)"/>
+<line x1="310.0" y1="110.0" x2="310.0" y2="152.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<circle cx="310.0" cy="172.0" r="20.0" fill="white" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<text x="310.0" y="178.0" fill="rgb(21,50,104)" font-size="18" font-style="normal" font-weight="bold" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">A</text>
+<line x1="310.0" y1="192.0" x2="310.0" y2="214.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="310.0" y1="214.0" x2="340.0" y2="214.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="340.0" y1="214.0" x2="340.0" y2="238.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="340.0" y1="280.0" x2="340.0" y2="290.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="120.0" y1="250.0" x2="120.0" y2="334.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="500.0" y1="250.0" x2="500.0" y2="334.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="120.0" y1="334.0" x2="302.0" y2="334.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="318.0" y1="334.0" x2="500.0" y2="334.0" stroke="rgb(59,59,58)" stroke-width="2.2"/>
+<line x1="302.0" y1="316.0" x2="302.0" y2="352.0" stroke="rgb(59,59,58)" stroke-width="2.5"/>
+<line x1="318.0" y1="322.0" x2="318.0" y2="346.0" stroke="rgb(59,59,58)" stroke-width="5"/>
+<text x="310.0" y="380.0" fill="rgb(21,50,104)" font-size="17" font-style="normal" font-weight="normal" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">10 V</text>
+<circle cx="120.0" cy="110.0" r="4.0" fill="rgb(59,59,58)" stroke="rgb(59,59,58)" stroke-width="1"/>
+<circle cx="500.0" cy="110.0" r="4.0" fill="rgb(59,59,58)" stroke="rgb(59,59,58)" stroke-width="1"/>
+<circle cx="120.0" cy="250.0" r="4.0" fill="rgb(59,59,58)" stroke="rgb(59,59,58)" stroke-width="1"/>
+<circle cx="500.0" cy="250.0" r="4.0" fill="rgb(59,59,58)" stroke="rgb(59,59,58)" stroke-width="1"/>
+<circle cx="310.0" cy="110.0" r="4.0" fill="rgb(59,59,58)" stroke="rgb(59,59,58)" stroke-width="1"/>
+</svg>

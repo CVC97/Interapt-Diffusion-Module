@@ -1,0 +1,171 @@
+/* The canvases sit on the module's light plate in every design and theme (as figures do); the panel follows the theme.
+   Panel rules as precession's sim-panel.css (layout classes from styles_simulation.css). */
+
+.dsim-canvases {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    margin-bottom: 0;
+}
+
+.dsim-canvas {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    border-radius: min(4px, var(--radius-max));
+}
+
+.sim-panel {
+    margin-top: 0.75rem;
+    padding: 1.25rem 2rem;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.sim-panel .sim-controls {
+    gap: 2rem;
+    margin-bottom: 0;
+}
+
+.sim-panel .sim-controls-group {
+    flex-basis: 200px;
+}
+
+.sim-panel .sim-controls--triples .sim-controls-group {
+    flex-basis: calc(33% - 1.5rem);
+}
+
+.sim-slider-label {
+    height: 1.5em;
+    white-space: nowrap;
+}
+
+.sim-panel .sim-controls-group output {
+    font-variant-numeric: tabular-nums;
+}
+
+/* the height: slider between two step buttons */
+.dsim-height {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dsim-height .sim-slider {
+    flex: 1 1 auto;
+    margin: 0.5rem 0 1rem;
+}
+
+/* not the panel's full-width buttons: two small step buttons beside the slider */
+.sim-panel .dsim-height .dsim-step {
+    flex: 0 0 auto;
+    width: 2.25rem;
+    min-width: 0;
+    max-width: none;
+    padding: 0.1rem 0;
+    margin: 0 0 0.5rem;
+    line-height: 1.4;
+}
+
+.sim-panel .sim-toolbar {
+    padding: 0 0 1rem;
+}
+
+.sim-panel .sim-switch-container {
+    padding-bottom: 0;
+}
+
+/* off is neutral grey: off is not an error */
+.sim-panel .sim-switch span {
+    background-color: var(--grau-60);
+}
+
+.sim-panel .sim-switch input:checked + span {
+    background-color: var(--switch-on);
+}
+
+.sim-panel .sim-run-controls {
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.sim-panel .sim-run-controls .eval-btn {
+    flex: 1 1 110px;
+    max-width: 220px;
+}
+
+.sim-readouts {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 1rem;
+}
+
+.sim-hints {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.sim-hints p {
+    margin: 0.25rem 0 0;
+}
+
+.dsim-message {
+    color: var(--text-primary);
+}
+
+.sim-gate-hint {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .dsim-canvases {
+        padding: 0.5rem;
+        gap: 0.5rem;
+    }
+
+    /* one view per row; each keeps its cap (max-width from its logical size) */
+    .dsim-canvas {
+        flex-basis: 100% !important;
+    }
+
+    .sim-panel {
+        padding: 1rem;
+    }
+
+    .sim-panel .sim-controls {
+        gap: 0.5rem;
+    }
+
+    .sim-panel .sim-controls-group,
+    .sim-panel .sim-controls--triples .sim-controls-group {
+        flex-basis: auto;
+    }
+
+    .sim-panel .sim-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .sim-panel .sim-run-controls {
+        gap: 0.75rem;
+    }
+
+    .sim-panel .sim-run-controls .eval-btn {
+        flex-basis: calc(50% - 0.375rem);
+        max-width: none;
+    }
+
+    .sim-readouts {
+        gap: 1rem;
+    }
+}

@@ -1,0 +1,27 @@
+@if (single; as q) {
+    <app-single-choice
+        [questionId]="questionId" [question]="q.question" [options]="q.options" [correctAnswer]="q.correctAnswer"
+        [answerFeedback]="q.answerFeedback" [containerId]="q.containerId" [successMessage]="q.successMessage"
+        [incorrectMessage]="q.incorrectMessage" (onAnswerEvaluated)="answered.emit($event)">
+    </app-single-choice>
+} @else if (multiple; as q) {
+    <app-multiple-choice
+        [questionId]="questionId" [question]="q.question" [options]="q.options" [correctAnswers]="q.correctAnswers"
+        [answerFeedback]="q.answerFeedback" [containerId]="q.containerId" [successMessage]="q.successMessage"
+        [incompleteMessage]="q.incompleteMessage" [incorrectMessage]="q.incorrectMessage"
+        (onAnswerEvaluated)="answered.emit($event)">
+    </app-multiple-choice>
+} @else if (labeling; as q) {
+    <app-labeling
+        [questionId]="questionId" [question]="q.question" [imageSrc]="q.imageSrc" [imageAlt]="q.imageAlt"
+        [options]="q.options" [correctLabels]="q.correctLabels" [markerFeedback]="q.markerFeedback"
+        [containerId]="q.containerId" [successMessage]="q.successMessage" (onAnswerEvaluated)="answered.emit($event)">
+    </app-labeling>
+} @else if (numeric; as q) {
+    <app-numeric
+        [questionId]="questionId" [question]="q.question" [unit]="q.unit" [unitText]="q.unitText" [tolerance]="q.tolerance"
+        [reference]="reference" [correctAnswerText]="q.correctAnswerText" [containerId]="q.containerId"
+        [successMessage]="q.successMessage" [incorrectMessage]="q.incorrectMessage" [slipHints]="q.slipHints"
+        [noReferenceMessage]="q.noReferenceMessage" (onAnswerEvaluated)="answered.emit($event)">
+    </app-numeric>
+}

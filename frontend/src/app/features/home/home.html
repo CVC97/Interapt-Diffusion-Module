@@ -1,0 +1,74 @@
+<div class="container">
+    <div class="card">
+        <h1>Lernmodul „Diffusion“</h1>
+        <p class="home-intro">
+            In diesem Versuch beobachten Sie, wie sich ein Farbstoff in Wasser ausbreitet, ganz ohne Umrühren.
+            Daraus prüfen Sie die Fickschen Gesetze und bestimmen den Diffusionskoeffizienten.
+            Das Lernmodul führt Sie vom Versuchsaufbau über die Bewegung der einzelnen Teilchen und das Konzentrationsprofil
+            zum Messprinzip und zur Messstrategie. Am Ende führen Sie den ganzen Versuch einmal virtuell durch und werten
+            Ihre eigenen simulierten Daten aus.
+        </p>
+
+        <details class="spoiler">
+            <summary class="spoiler-summary">Worum geht es physikalisch?</summary>
+            <div class="spoiler-content">
+                <p>
+                    Ein Tropfen Tinte in ruhigem Wasser verteilt sich, ohne dass ihn etwas antreibt. Ursache ist die
+                    Brownsche Bewegung: Jedes Molekül wird von seinen Nachbarn unablässig in zufällige Richtungen gestoßen.
+                    Weil dort, wo viel Farbstoff ist, mehr Moleküle zufällig hinauswandern als hinein, entsteht ein Strom
+                    von hoher zu niedriger Konzentration.
+                </p>
+                <p>
+                    Dieselbe Gleichung beschreibt viele Ausgleichsvorgänge: die Wärmeleitung, den Sauerstoff, der in der
+                    Lunge ins Blut gelangt, Botenstoffe zwischen Nervenzellen oder die Dotierung von Halbleitern.
+                    Typisch für alle: Über kurze Strecken ist Diffusion schnell, über lange sehr langsam.
+                </p>
+            </div>
+        </details>
+
+        <details class="spoiler">
+            <summary class="spoiler-summary">Wie funktioniert das Lernmodul?</summary>
+            <div class="spoiler-content">
+                <p>
+                    Das Lernmodul ist ein linearer Weg. Unterwegs beantworten Sie Fragen, die Sie beliebig oft
+                    wiederholen können, und arbeiten mit Simulationen: von Teilchen, die zufällig springen, über das
+                    Konzentrationsprofil bis zur Messbrücke. Im virtuellen Versuch notieren Sie Messwerte wie im Labor
+                    und werten sie selbst aus.
+                </p>
+                <p>
+                    Begriffe, die im Text hervorgehoben sind, werden im Glossar erklärt. Ein Klick darauf öffnet
+                    die Erklärung, ohne dass Sie die Seite verlassen.
+                </p>
+            </div>
+        </details>
+
+        <div class="home-paths">
+            <!-- The whole card is the link. To bring the button back: <section class="path-card…"> instead of <a …>, and uncomment the button below. -->
+            <a class="path-card" routerLink="/learning/p1-setup">
+                <div class="path-card-body">
+                    <h3 class="path-card-title">Ihr Weg durch das Lernmodul</h3>
+                    <p class="path-card-focus">Vom Versuchsaufbau über die Physik zur Messung</p>
+                    <ol class="path-card-steps">
+                        @for (seg of segments; track seg.id) {
+                            <li class="path-step" [class.path-step--sub]="seg.sub">
+                                <span class="path-marker" aria-hidden="true">
+                                    @if (seg.icon) {
+                                        <svg viewBox="0 0 16 16"><path [attr.d]="seg.icon"/></svg>
+                                    } @else {
+                                        {{ seg.number }}
+                                    }
+                                </span>
+                                {{ seg.label }}
+                            </li>
+                        }
+                    </ol>
+                    <!-- <a routerLink="/learning/p1-setup" class="btn path-card-btn">Lernmodul starten</a> -->
+                </div>
+            </a>
+        </div>
+
+        <p class="home-goal">
+            Am Ende: <strong>der virtuelle Versuch mit Ihren eigenen Daten</strong> und <strong>Ihre persönliche Zusammenfassung</strong>
+        </p>
+    </div>
+</div>

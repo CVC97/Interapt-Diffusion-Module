@@ -1,0 +1,17 @@
+<div class="run-analysis">
+    <app-points-plot [series]="profiles()" [xFromZero]="false" xLabel="Höhe h am Maßstab / mm" yLabel="c/c₀ (Filter)"
+        caption="Ihre Profilreihen (3) und (4): die Konzentration des Filters gegen die Höhe der Nullstellung." />
+
+    <div class="run-analysis-zero">
+        <p>Wo liegt die Grenzfläche ($x = 0$) auf der Skala, bei jeder Küvette?</p>
+        <label>Küvette 1: <input type="text" inputmode="decimal" [value]="zeroText(1)" (change)="onZero(1, $event)" aria-label="Grenzfläche von Küvette 1 in mm"> mm</label>
+        <label>Küvette 2: <input type="text" inputmode="decimal" [value]="zeroText(2)" (change)="onZero(2, $event)" aria-label="Grenzfläche von Küvette 2 in mm"> mm</label>
+    </div>
+
+    @if (squares().length) {
+        <app-points-plot [series]="squares()" xLabel="t / s" yLabel="x² / mm²"
+            caption="Messung (1) und (2): das Quadrat des Abstands von der Grenzfläche gegen die Zeit auf der Stoppuhr der Küvette." />
+    } @else {
+        <p class="run-analysis-hint">Sobald Sie die Grenzfläche einer Küvette eingetragen haben, erscheint hier $x^2$ gegen $t$.</p>
+    }
+</div>

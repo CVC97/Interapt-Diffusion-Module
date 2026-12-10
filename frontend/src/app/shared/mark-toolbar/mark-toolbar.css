@@ -1,0 +1,42 @@
+/* One bar (.mark-segments in styles.css, as the overlay's tabs), fixed to the viewport and moved on scroll, with a
+   clear shadow so it stands out from the white text box it floats over (Carlo, 2026-11-28: the soft edge was too
+   faint). */
+.mark-bar {
+    position: fixed;
+    z-index: 900;       /* below the header stripes (999) and dialogs */
+    transform: translateY(-50%);
+    box-shadow: 0 4px 14px var(--mark-bar-shadow);
+    white-space: nowrap;
+}
+
+.mark-bar--below {
+    transform: none;
+}
+
+.mark-bar--align-right {
+    transform: translateX(-100%);
+}
+
+/* „Entfernen“: muted, like the quiet button of „Keine Angabe“ */
+.mark-bar-remove {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.mark-bar-remove:hover {
+    background: var(--quiet-fill-hover);
+}
+
+.mark-bar-note {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* phones: a full-size touch target */
+@media (pointer: coarse) {
+    .mark-bar .mark-segment {
+        min-height: 40px;
+    }
+}

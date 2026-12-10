@@ -1,0 +1,50 @@
+<figure class="points-plot">
+    <svg [attr.viewBox]="'0 0 ' + W + ' ' + H" role="img" [attr.aria-label]="yLabel + ' gegen ' + xLabel">
+        <rect [attr.width]="W" [attr.height]="H" fill="white"/>
+        @for (t of axes().xTicks; track $index) {
+            <line [attr.x1]="t.pos" [attr.x2]="t.pos" [attr.y1]="T" [attr.y2]="T + plotH" class="pp-grid"/>
+            <text [attr.x]="t.pos" [attr.y]="T + plotH + 18" text-anchor="middle" class="pp-tick">{{ t.text }}</text>
+        }
+        @for (t of axes().yTicks; track $index) {
+            <line [attr.x1]="L" [attr.x2]="L + plotW" [attr.y1]="t.pos" [attr.y2]="t.pos" class="pp-grid"/>
+            <text [attr.x]="L - 8" [attr.y]="t.pos + 4" text-anchor="end" class="pp-tick">{{ t.text }}</text>
+        }
+        <rect [attr.x]="L" [attr.y]="T" [attr.width]="plotW" [attr.height]="plotH" class="pp-frame"/>
+        <text [attr.x]="L + plotW / 2" [attr.y]="H - 8" text-anchor="middle" class="pp-label">{{ xLabel }}</text>
+        <text [attr.x]="16" [attr.y]="T + plotH / 2" text-anchor="middle" class="pp-label"
+            [attr.transform]="'rotate(-90 16 ' + (T + plotH / 2) + ')'">{{ yLabel }}</text>
+
+        @for (s of axes().series; track s.label; let i = $index) {
+            @for (p of s.xy; track $index) {
+                @switch (s.marker) {
+                    @case ('circle') { <circle [attr.cx]="p[0]" [attr.cy]="p[1]" r="4" class="pp-point"/> }
+                    @case ('square') { <rect [attr.x]="p[0] - 4" [attr.y]="p[1] - 4" width="8" height="8" class="pp-point pp-open"/> }
+                    @case ('triangle') { <path [attr.d]="trianglePath(p[0], p[1])" class="pp-point"/> }
+                    @default { <path [attr.d]="diamondPath(p[0], p[1])" class="pp-point pp-open"/> }
+                }
+            }
+        }
+        @if (axes().empty) {
+            <text [attr.x]="L + plotW / 2" [attr.y]="T + plotH / 2" text-anchor="middle" class="pp-tick">Noch keine Messwerte</text>
+        }
+    </svg>
+    <!-- the legend below the plot, so it never covers a point -->
+    <div class="pp-legend">
+        @for (s of axes().series; track s.label) {
+            <span class="pp-legend-item">
+                <svg viewBox="-7 -7 14 14" width="14" height="14" aria-hidden="true">
+                    @switch (s.marker) {
+                        @case ('circle') { <circle cx="0" cy="0" r="4" class="pp-point"/> }
+                        @case ('square') { <rect x="-4" y="-4" width="8" height="8" class="pp-point pp-open"/> }
+                        @case ('triangle') { <path [attr.d]="trianglePath(0, 0)" class="pp-point"/> }
+                        @default { <path [attr.d]="diamondPath(0, 0)" class="pp-point pp-open"/> }
+                    }
+                </svg>
+                {{ s.label }}
+            </span>
+        }
+    </div>
+    @if (caption) {
+        <figcaption class="image-description" [innerHTML]="caption"></figcaption>
+    }
+</figure>

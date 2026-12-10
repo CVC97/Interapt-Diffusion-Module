@@ -1,0 +1,97 @@
+/* Footer - not fixed, sits below content */
+footer {
+    background: var(--bg-footer);
+    color: var(--text-primary);
+    border-top: 2px solid var(--border-color);  /* same line as between nav-bar and main area */
+    padding: 0.5rem 1.5rem;
+    width: 100%;
+    margin-top: auto; /* Push to bottom of page */
+}
+
+footer.visible {
+    transform: translateY(0); /* Slide up when visible */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+}
+
+.footer-department {
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.footer-info {
+	font-weight: 600;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.footer-info span {
+    opacity: 1;
+}
+
+.footer-link {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: none;
+    font-weight: inherit;
+    opacity: inherit;
+}
+
+/* looks like plain text until hovered or focused */
+.footer-link:hover,
+.footer-link:focus-visible {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border-bottom: none;
+    transform: none;
+}
+
+/* the address shown in full, so it can be copied where mailto: opens nothing (lab PCs) */
+.footer-feedback {
+    font-weight: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    footer {
+        padding: 0.5rem 1rem;
+    }
+
+    .footer-info {
+        flex-wrap: wrap;
+        gap: 0.25rem 2rem;
+    }
+}
+
+/* ── Design M (styles_design_m.css): navy, white text ── */
+:host-context([data-design="m"]) footer {
+    color: #ffffff;
+    border-top: none;
+    padding-block: 1rem;
+}
+
+/* ── Design Classic (styles_design_classic.css): a grooved rule above plain text, the link blue ── */
+:host-context([data-design="classic"]) footer {
+    padding: 8px;
+    border-top: 2px groove var(--classic-grey);
+    font-size: 0.83em;
+}
+
+:host-context([data-design="classic"]) .footer-department,
+:host-context([data-design="classic"]) .footer-info {
+    font-weight: normal;
+}
+
+:host-context([data-design="classic"]) .footer-link {
+    color: var(--classic-link);
+    text-decoration: underline;
+}
