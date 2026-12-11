@@ -24,3 +24,21 @@
     border-radius: min(8px, var(--radius-max));
     box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
 }
+
+/* the offer of an optional chapter (Die Messung 5/5 → Virtueller Versuch): a box on the theme's surface, its own button */
+.optional-offer {
+    margin: 2.5rem 0 0.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 1px solid var(--border-soft);
+    border-radius: min(10px, var(--radius-max));
+    background: var(--card-bg);
+}
+
+.optional-offer-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+}
+
+.optional-offer p {
+    margin: 0 0 1.25rem;
+}

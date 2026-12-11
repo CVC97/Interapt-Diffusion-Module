@@ -6,7 +6,7 @@ import { filter } from 'rxjs/operators';
 import { DevModeService } from '../../core/services/dev-mode';
 import { NavDrawerService } from '../../core/services/nav-drawer';
 import { VisitedPages } from '../../core/services/visited-pages';
-import { SEGMENTS, SegmentDef, SubpageItem } from './segments';
+import { SEGMENTS, OPTIONAL_SEGMENTS, SegmentDef, SubpageItem } from './segments';
 import { SideDock } from '../side-dock/side-dock';
 
 
@@ -29,6 +29,7 @@ export class NavBar implements OnInit, OnDestroy {
     activeSegment: string | null = null;
 
     readonly segments = SEGMENTS;
+    readonly optionalSegments = OPTIONAL_SEGMENTS;
     readonly targetSubpages = TARGET_SUBPAGES;
 
     private routerSub: Subscription | null = null;
@@ -67,7 +68,8 @@ export class NavBar implements OnInit, OnDestroy {
     segmentFromUrl(url: string): string | null {
         const path = url.split('?')[0];
         if (path === '/' || path === '') return 'home';
-        const segment = SEGMENTS.find(seg => path === seg.subpages[0]?.route);
+        // a chapter may span several routes (Die Messung: p4 and p5)
+        const segment = [...SEGMENTS, ...OPTIONAL_SEGMENTS].find(seg => seg.subpages.some(sub => sub.route === path));
         if (segment) return segment.id;
         if (path.startsWith('/target/')) return 'target';
         return null;
@@ -102,6 +104,15 @@ export class NavBar implements OnInit, OnDestroy {
     onSegmentClick(seg: SegmentDef) {
         if (!this.canOpenSegment(seg)) return;
         this.navigateToSubpage(seg.subpages[0]);
+    }
+
+    // outside dev mode an optional segment (and its group headline) only shows while it is open (as in Pohl)
+    isOptionalVisible(seg: SegmentDef): boolean {
+        return this.devMode.isEnabled || this.activeSegment === seg.id;
+    }
+
+    get hasVisibleOptional(): boolean {
+        return OPTIONAL_SEGMENTS.some(seg => this.isOptionalVisible(seg));
     }
 
     get isHomeClickable(): boolean {

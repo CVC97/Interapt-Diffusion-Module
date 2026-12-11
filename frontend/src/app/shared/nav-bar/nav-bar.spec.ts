@@ -50,8 +50,8 @@ describe('NavBar', () => {
 
     it('locks a row that was not visited: disabled and without the box', async () => {
         await openAt('/learning/p3-fick?page=2');
-        expect(row('Messprinzip').disabled).toBe(true);
-        expect(row('Messprinzip').classList).not.toContain('nav-row--open');
+        expect(row('Die Messung').disabled).toBe(true);
+        expect(row('Die Messung').classList).not.toContain('nav-row--open');
         expect(row('Abschluss').disabled).toBe(true);
         expect(row('(4/4) - Von der Steigung zu D').disabled).toBe(true);
     });
@@ -68,7 +68,7 @@ describe('NavBar', () => {
 
     it('does not navigate from a locked row', async () => {
         await openAt('/learning/p3-fick?page=2');
-        row('Messprinzip').click();
+        row('Die Messung').click();
         await fixture.whenStable();
         expect(router.url).toBe('/learning/p3-fick?page=2');
     });
@@ -85,20 +85,47 @@ describe('NavBar', () => {
     it('numbers the segments in the markers, not in the labels', async () => {
         await openAt('/learning/p3-fick?page=2');
         const markers = [...fixture.nativeElement.querySelectorAll('.seg-list > .nav-row .nav-marker')] as HTMLElement[];
-        expect(markers.map(marker => marker.textContent!.trim())).toEqual(['1', '2', '3', '4', '', '']);
+        expect(markers.map(marker => marker.textContent!.trim())).toEqual(['1', '2', '3', '']);
         expect(row('Einstieg').textContent).not.toContain('1.');
     });
 
-    it('draws the stopwatch and the cuvette in place of a number', async () => {
+    it('draws the stopwatch in place of a number', async () => {
         await openAt('/learning/p3-fick?page=2');
-        expect(row('Messstrategie').querySelector('.nav-marker svg')).not.toBeNull();
-        expect(row('Virtueller Versuch').querySelector('.nav-marker svg')).not.toBeNull();
+        expect(row('Die Messung').querySelector('.nav-marker svg')).not.toBeNull();
     });
 
-    it('opens everything in dev mode', async () => {
+    it('spans Die Messung over both routes: p5\'s pages are its (4/5) and (5/5)', async () => {
+        visited.add('/learning/p4-bridge|1');
+        visited.add('/learning/p5-measurement|1');
+        await openAt('/learning/p5-measurement?page=1');
+        expect(row('Die Messung').getAttribute('aria-current')).toBe('step');
+        expect(row('(4/5) - Zwei Küvetten').getAttribute('aria-current')).toBe('page');
+        expect(row('(1/5) - Licht und Konzentration').disabled).toBe(false);
+        expect(row('(5/5) - Das Profil messen').disabled).toBe(true);
+    });
+
+    it('keeps the optional virtual run out of the nav while it is not open', async () => {
+        visited.add('/learning/p6-virtual-run|1');
+        await openAt('/learning/p3-fick?page=2');
+        expect(fixture.nativeElement.querySelector('.nav-group-title')).toBeNull();
+        expect(fixture.nativeElement.textContent).not.toContain('Virtueller Versuch');
+    });
+
+    it('shows the virtual run off the line, without a marker, while it is open', async () => {
+        visited.add('/learning/p6-virtual-run|1');
+        await openAt('/learning/p6-virtual-run?page=1');
+        expect(fixture.nativeElement.querySelector('.nav-group-title').textContent).toContain('Optional');
+        expect(row('Virtueller Versuch').getAttribute('aria-current')).toBe('step');
+        expect(row('Virtueller Versuch').classList).toContain('nav-row--plain');
+        expect(row('Virtueller Versuch').querySelector('.nav-marker')).toBeNull();
+        expect(row('(1/4) - Messung (1) und (2)').getAttribute('aria-current')).toBe('page');
+    });
+
+    it('opens everything in dev mode, the optional virtual run included', async () => {
         devMode.isEnabled = true;
         await openAt('/learning/p3-fick?page=2');
-        expect(row('Messprinzip').disabled).toBe(false);
+        expect(row('Die Messung').disabled).toBe(false);
+        expect(row('Virtueller Versuch').disabled).toBe(false);
         expect(row('Abschluss').disabled).toBe(false);
         expect(row('(4/4) - Von der Steigung zu D').disabled).toBe(false);
     });

@@ -126,10 +126,16 @@ export class TarDiffusion implements OnInit, OnDestroy {
         return secs > 0 ? `${mins} min ${secs} s` : `${mins} min`;
     }
 
-    // from the Offene Stellen: back to the last learning page
+    // from the Offene Stellen: back to the last page of the line, Die Messung (5/5); the virtual run is off the line
     goBack(): void {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        this.router.navigate(['/learning/p6-virtual-run'], { queryParams: { page: '4' } });
+        this.router.navigate(['/learning/p5-measurement'], { queryParams: { page: '2' } });
+    }
+
+    // the optional virtual run, from the Lernpfad (also after the module, e.g. before the lab day)
+    openVirtualRun(): void {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        this.router.navigate(['/learning/p6-virtual-run'], { queryParams: { page: '1' } });
     }
 
     goReview(): void {

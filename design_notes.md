@@ -7,7 +7,7 @@ Built with Claude for Carlo (physics education group, Göttingen), 2026-12-10, f
 
 ## 1 Status (2026-12-10)
 
-Phases 1–5 of the plan are built and tested locally (unit tests; the module in headless Chrome in CVC light and dark, M, Classic and Barbie, at 1280 px and phone width; a virtual run driven end to end in the browser). **Not done:** phase 0 (Carlo's decisions D1–D10 and the lab facts L1–L9: section 6 lists how each was settled for now), tracking against the local database (MySQL wasn't running), phase 6 (hidden deploy; the repository has no remote yet) and the release. Six chapters on six routes, 19 sub-pages, 32 retryable questions, 14 glossary terms, 8 simulation embeds.
+Phases 1–5 of the plan are built and tested locally (unit tests; the module in headless Chrome in CVC light and dark, M, Classic and Barbie, at 1280 px and phone width; a virtual run driven end to end in the browser). **Not done:** phase 0 (Carlo's decisions D1–D10 and the lab facts L1–L9: section 6 lists how each was settled for now), tracking against the local database (MySQL wasn't running), phase 6 (hidden deploy; the repository has no remote yet) and the release. Four chapters on the line (three numbered, Die Messung over two routes) and the optional Virtueller Versuch, on six routes with 19 sub-pages, 32 retryable questions, 14 glossary terms, 8 simulation embeds.
 
 **Not released:** no card in the portal's `index.html`, `modul: ""` stays in `index-m.html`; reachable at `/diffusion/` and as `login/?next=diffusion` (the login page lists it under `MODULES`, devPort 4202).
 
@@ -23,7 +23,8 @@ Phases 1–5 of the plan are built and tested locally (unit tests; the module in
 | **A canvas simulation in Angular, no Unity** | Nothing here is 3D. A canvas sim deploys with the module (no sim release, no `sim.version`, no iframe) and is unit-tested in TypeScript. |
 | **A pure model, a pure measurement engine, a component that only draws** | `diffusion-model.ts` (physics) and `run-engine.ts` (the lab's procedure) have no Angular and no canvas; the pictures and the virtual run's data come from the same functions, and the tests check the physics directly. |
 | **One component, one preset per embed** (precession's pattern) | `SIM_PRESETS` holds each embed's views, start values, controls and gate. Precession's panel rules hold (section 4.3), with the two exceptions written there. |
-| **The virtual run is a chapter of its own, near the end** (p6) | Once the concepts are in place, the students do the whole measurement and the analysis on simulated data, as precession's free simulation closes its lab part. |
+| **The virtual run is an optional chapter, off the line** (p6; Carlo, 2026-12-11; it was the last chapter of the line before) | The students do the whole measurement in the lab; doing it again digitally beforehand goes beyond the preparation, and the lab should keep something for itself. So the line ends at Die Messung (5/5) → Abschluss. The run is offered in a box on Die Messung (5/5) and by a button on the Abschluss (also later, e.g. before the lab day). In the nav it is Pohl's pattern: a quiet „Optional“ headline below the Abschluss, a row without marker and off the line, shown only while open (or in dev mode); not on the start page's list. Consequences: fewer and self-selected data for the virtual run (D4), and the error-source exploration (`p6-free`, D2) and the analysis practice (Auswerten, the number question) are no longer on every student's way. |
+| **Fewer chapters: Messprinzip and Messstrategie are one unnumbered chapter, „Die Messung“** (Carlo, 2026-12-11) | Precession's „fewer chapters in the nav, same routes“: one segment over `p4-bridge` (1/5–3/5) and `p5-measurement` (4/5–5/5) with the stopwatch. Routes, question and tracking IDs stay; the summary shows p5's pages as 4/5 and 5/5 (`PAGE_OFFSETS`), and `segmentFromUrl()` finds a segment by any of its routes. Not sub-chapters (`sub`): those hang under a parent chapter with pages of its own, and two indented rows would still read as two chapters. |
 | **x vertical in the linked views, horizontal in p3's profile and the analysis plots** (D7 as recommended) | In the lab x is a height: the cuvette and its profile share one vertical scale. Bild 8.2 and the Auswertung plot c over x horizontally. |
 | **The cuvette moves, the light band stays** | As in the lab: the height adjustment moves the cuvette through a fixed band. A larger height reading lifts the cuvette, so the band passes deeper into the water; the scale moves with the cuvette and is read at the band. |
 | **One dye colour everywhere** (`DYE`, rgb(38, 64, 214)) | Colour means quantity. A methylene-blue tone distinct from the UI's navy and blues; filter levels, fluxes and the needle are graphite, the light is the lamp's yellow. |
@@ -47,12 +48,11 @@ Phases 1–5 of the plan are built and tested locally (unit tests; the module in
 | 1 | `p1-setup` | Einstieg: Versuchsaufbau | Einführung · Komponenten · Messprogramm | — |
 | 2 ★ | `p2-random-walk` | Diffusion im Teilchenbild | Brownsche Bewegung · Der Nettostrom · Wie weit in welcher Zeit? | `p2-walk`, `p2-flow`, `p2-spread` |
 | 3 ★ | `p3-fick` | Ficksche Gesetze | Fluss und Bilanz · Die Lösung · Das Profil im Zeitverlauf · Von der Steigung zu D | `p3-profile` |
-| 4 ★ | `p4-bridge` | Messprinzip | Licht und Konzentration · Die Messbrücke · Abgleichen | `p4-bridge` |
-| ⏱ | `p5-measurement` | Messstrategie | Zwei Küvetten, zwei Stoppuhren · Das Profil messen | — |
-| 6 ★ | `p6-virtual-run` | Virtueller Versuch (a cuvette in a light band as marker) | Messung (1) und (2) · Messung (3) und (4) · Auswerten · Freie Simulation | `p6-run-1`, `p6-run-2`, `p6-free` |
+| ⏱ | `p4-bridge` + `p5-measurement` | Die Messung | Licht und Konzentration · Die Messbrücke · Abgleichen · Zwei Küvetten, zwei Stoppuhren · Das Profil messen | `p4-bridge` |
 | — | `target/tar-diffusion` | Abschluss | Offene Stellen · Lernpfad | — |
+| opt. ★ | `p6-virtual-run` | Virtueller Versuch (optional, off the line) | Messung (1) und (2) · Messung (3) und (4) · Auswerten · Freie Simulation | `p6-run-1`, `p6-run-2`, `p6-free` |
 
-★ effort rating: p2, p3, p4 and p6 (D4 as recommended: the virtual run is this module's research question). p1 and p5 are guides, not rated, as in both other modules.
+★ effort rating: only after the numbered chapters (Carlo, 2026-12-11), p2 and p3, and after the optional p6 when it is taken (D4). Not rated: p1 (a guide, as in both other modules) and Die Messung (p4 + p5, unnumbered; p4 was rated before).
 
 Differences from the plan's page list: p1's photo moved to page 2 (as precession's reference photo, beside the components), the labelled setup appears only once the labelling task is solved (it is its solution), p2's walk is two embeds (`p2-walk`, `p2-flow`: a gate belongs to one embed id), and p6's run is two embeds (`p6-run-1`, `p6-run-2`) sharing one run. The p1 page 1 has no video: whether the Lehrportal has one for Versuch 8 is open (L9).
 
@@ -99,7 +99,7 @@ Precession's rules (its section 5): one target per embed, helpers off unless nee
 | `p2-flow` (p2 2/3) | net flow without a force | dots with the crossing counter | Zeitraffer; switches Teilchen verfolgen, Zähler (on) | 10 min simulated |
 | `p2-spread` (p2 3/3) | spread ∝ √t | dots, ⟨Δx²⟩ against t | Zeitraffer | 30 min simulated |
 | `p3-profile` (p3 3/4) | each level moves ∝ √t, c₀/2 fixed | profile (x horizontal), x² of the level against t | Zeit 0–100 min (runs at 60×), Niveau c₀/2, c₀/4, c₀/8 | past 60 min, two levels with ≥ 5 points |
-| `p4-bridge` (p4 3/3) | the null method | cuvette, (profile), meter; profile frozen at 20 min | Graufilter, Höhe; switch Profil zeigen | needle in the zero zone for two filters |
+| `p4-bridge` (Die Messung 3/5) | the null method | cuvette, (profile), meter; profile frozen at 20 min | Graufilter, Höhe; switch Profil zeigen | needle in the zero zone for two filters |
 | `p6-run-1` (p6 1/4) | measurements (1) and (2) | cuvette, meter | Zeitraffer 1–60×, Graufilter, Höhe; Notieren, Küvette wechseln | ≥ 8 readings in (1) and in (2) |
 | `p6-run-2` (p6 2/4) | measurements (3) and (4) | cuvette, meter | as above | each filter ≥ 2 times in (3) and in (4) |
 | `p6-free` (p6 4/4) | free experimenting | cuvette, (profile), meter | all lab controls, band width, layering disturbance, reading resolution; switches Profil, Filterniveaus, Grenzfläche | none |
@@ -121,7 +121,7 @@ Generated by `tools/make_figures.py` (white plates): the setup after Bild 8.3, l
 | D1 spoiler line | as recommended (section 2.2) |
 | D2 error source | explorable in `p6-free`, never stated |
 | D3 the run's D | **changed**: away from the script's value, not around it (section 3) |
-| D4 rating p6 | rated as one unit |
+| D4 rating p6 | rated as one unit, when the optional chapter is taken |
 | D5 which of 7/8 | not asked in the module (the survey t1 should) |
 | D6 readings on the server | not stored |
 | D7 orientation | as recommended |
@@ -153,7 +153,7 @@ The frame is the same as in Pohl and precession (Pohl's `design_notes.md`, secti
 - `core/services/mark-anchor.ts`: `MARK_EXCLUDE` names this module's components (`app-question`, `app-numeric`, `app-diffusion-sim`, `app-points-plot`, `app-run-table`) instead of `app-sim-embed`/`app-sim-panel`.
 - `core/services/mark-context.ts`, `shared/mark-context/mark-context-dialog.component.ts`, `core/services/html-report.service.ts`: the report block `runTable` (unmarkable; the report renders the readings).
 - `shared/evaluation/question.types.ts`: `NumericQuestion` in `AnyQuestion`.
-- `shared/nav-bar/nav-bar.ts`: `segmentFromUrl()` finds the segment from `SEGMENTS` instead of a list of routes (every route is one chapter here).
+- `shared/nav-bar/nav-bar.ts`, `.html`, `.css`: `segmentFromUrl()` finds the segment from `SEGMENTS` and `OPTIONAL_SEGMENTS` by any of its routes instead of a list of routes; the „Optional“ group (Pohl's `nav-group-title`, `nav-row--plain`, `isOptionalVisible()`).
 - `core/services/summary.service.ts`: `SummaryData.runReadings`; module-specific labels as everywhere.
 - Specs copied from precession were pointed at this module's routes and pages (`nav-bar`, `html-report`, `data-export`, `marks`, `visited-pages`, `side-dock`, `image-choice`).
 

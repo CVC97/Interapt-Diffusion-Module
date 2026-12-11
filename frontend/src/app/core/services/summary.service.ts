@@ -71,9 +71,9 @@ export class SummaryService {
         'p1-setup-module':                      '[1] Einstieg: Versuchsaufbau',
         'p2-random-walk-module':                '[2] Diffusion im Teilchenbild',
         'p3-fick-module':                       '[3] Ficksche Gesetze',
-        'p4-bridge-module':                     '[4] Messprinzip',
-        'p5-measurement-module':                'Messstrategie',
-        'p6-virtual-run-module':                'Virtueller Versuch',
+        'p4-bridge-module':                     'Die Messung: Messprinzip',
+        'p5-measurement-module':                'Die Messung: Messstrategie',
+        'p6-virtual-run-module':                'Optional: Virtueller Versuch',
     };
 
     private readonly TEST_LABELS: Record<string, string> = {
@@ -83,13 +83,14 @@ export class SummaryService {
         '/learning/p1-setup':                   3,
         '/learning/p2-random-walk':             3,
         '/learning/p3-fick':                    4,
-        '/learning/p4-bridge':                  3,
-        '/learning/p5-measurement':             2,
+        '/learning/p4-bridge':                  5,
+        '/learning/p5-measurement':             5,
         '/learning/p6-virtual-run':             4,
     };
 
-    // every route is its own chapter here (precession needs offsets for a chapter spread over two routes)
+    // Die Messung spans two routes: p5's pages are 4/5 and 5/5 (as precession's Grundlagen)
     private readonly PAGE_OFFSETS: Record<string, number> = {
+        '/learning/p5-measurement':             3,
     };
 
     private readonly PAGE_LABELS: Record<string, string> = {
@@ -97,9 +98,9 @@ export class SummaryService {
         '/learning/p1-setup':                                           '[1] Einstieg: Versuchsaufbau',
         '/learning/p2-random-walk':                                     '[2] Diffusion im Teilchenbild',
         '/learning/p3-fick':                                            '[3] Ficksche Gesetze',
-        '/learning/p4-bridge':                                          '[4] Messprinzip',
-        '/learning/p5-measurement':                                     'Messstrategie',
-        '/learning/p6-virtual-run':                                     'Virtueller Versuch',
+        '/learning/p4-bridge':                                          'Die Messung',
+        '/learning/p5-measurement':                                     'Die Messung',
+        '/learning/p6-virtual-run':                                     'Optional: Virtueller Versuch',
 
         '/target/tar-diffusion':                                        '[Tar] Abschluss Diffusion',
     };

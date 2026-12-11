@@ -186,6 +186,24 @@
     bottom: 50%;
 }
 
+/* optional segments: off the line */
+.nav-row--plain::after,
+.seg-dropdown--plain .sub-btn::after {
+    display: none;
+}
+
+/* ── Quiet headline above the optional segments (Pohl's) ──────────────── */
+.nav-group-title {
+    margin-top: 1.25rem;
+    margin-left: var(--nav-gutter);
+    padding: 0.35rem 0.75rem 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.25;
+    text-align: left;
+    hyphens: manual;
+}
+
 /* ── Sub-pages of the current segment ──────────────────────────────────── */
 .seg-dropdown {
     display: flex;

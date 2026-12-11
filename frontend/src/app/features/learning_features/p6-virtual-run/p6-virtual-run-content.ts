@@ -1,8 +1,8 @@
 // ── Page 1: Messung (1) und (2) ────────────────────────────────────────────
 
 export const runText1a = `
-    In diesem Kapitel führen Sie den ganzen Versuch einmal durch, mit simulierten Daten, die Sie wie Ihre eigenen
-    auswerten. Die Simulation rechnet mit einem eigenen Diffusionskoeffizienten $D$: Er ist bei jedem Durchgang ein
+    In diesem optionalen Kapitel führen Sie den ganzen Versuch einmal durch, mit simulierten Daten, die Sie wie Ihre
+    eigenen auswerten. Die Simulation rechnet mit einem eigenen Diffusionskoeffizienten $D$: Er ist bei jedem Durchgang ein
     anderer und liegt nicht beim Wert aus dem Skript. Ihre Messwerte bleiben gespeichert, wenn Sie die Seite verlassen.
     Die Zeit läuft aber nur, solange die Simulation auf der Seite läuft.<br><br>
     <strong>Bedienung:</strong>

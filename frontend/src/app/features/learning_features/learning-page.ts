@@ -121,7 +121,7 @@ export abstract class LearningPage implements OnInit, AfterViewInit, OnDestroy {
         this.renderMath();
     }
 
-    private go(link: PageLink) {
+    protected go(link: PageLink) {
         if (this.isBrowser) window.scrollTo({ top: 0, behavior: 'smooth' });
         this.router.navigate([link.route], link.page ? { queryParams: { page: link.page } } : {});
     }

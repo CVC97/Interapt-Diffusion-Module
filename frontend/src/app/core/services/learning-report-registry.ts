@@ -147,10 +147,10 @@ export const PAGE_REGISTRY: PageDefinition[] = [
         ],
     },
 
-    // ── 4: Messprinzip ────────────────────────────────────────────────────
+    // ── Die Messung (unnumbered): p4 is (1/5)–(3/5) ───────────────────────
     {
         route: '/learning/p4-bridge', page: 1,
-        title: '[4] Messprinzip', subtitle: 'Licht und Konzentration',
+        title: 'Die Messung', subtitle: 'Licht und Konzentration',
         blocks: [
             { type: 'text', html: p4.bridgeText1a },
             { type: 'question', questionId: 'p4-bridge-1-absorption' },
@@ -160,7 +160,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p4-bridge', page: 2,
-        title: '[4] Messprinzip', subtitle: 'Die Messbrücke',
+        title: 'Die Messung', subtitle: 'Die Messbrücke',
         blocks: [
             { type: 'text', html: p4.bridgeText2a },
             { type: 'image', src: 'assets/images/p4_bridge/bruecke.svg', alt: 'Schaltbild der Messbrücke', caption: p4.bridgeText2b },
@@ -171,7 +171,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p4-bridge', page: 3,
-        title: '[4] Messprinzip', subtitle: 'Abgleichen',
+        title: 'Die Messung', subtitle: 'Abgleichen',
         blocks: [
             { type: 'text', html: p4.bridgeText3a },
             { type: 'question', questionId: 'p4-bridge-5-reihenfolge' },
@@ -179,10 +179,10 @@ export const PAGE_REGISTRY: PageDefinition[] = [
         ],
     },
 
-    // ── Messstrategie ─────────────────────────────────────────────────────
+    // ── Die Messung: p5 is (4/5)–(5/5) ────────────────────────────────────
     {
         route: '/learning/p5-measurement', page: 1,
-        title: 'Messstrategie', subtitle: 'Zwei Küvetten, zwei Stoppuhren',
+        title: 'Die Messung', subtitle: 'Zwei Küvetten, zwei Stoppuhren',
         blocks: [
             { type: 'text', html: p5.measureText1a },
             { type: 'image', src: 'assets/images/p1_setup/zeitplan.svg', alt: TIMELINE_ALT, caption: p5.measureText1b },
@@ -194,7 +194,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p5-measurement', page: 2,
-        title: 'Messstrategie', subtitle: 'Das Profil messen',
+        title: 'Die Messung', subtitle: 'Das Profil messen',
         blocks: [
             { type: 'text', html: p5.measureText2a },
             { type: 'question', questionId: 'p5-measurement-4-auf-ab' },
@@ -203,10 +203,10 @@ export const PAGE_REGISTRY: PageDefinition[] = [
         ],
     },
 
-    // ── Virtueller Versuch ────────────────────────────────────────────────
+    // ── Optional: Virtueller Versuch ──────────────────────────────────────
     {
         route: '/learning/p6-virtual-run', page: 1,
-        title: 'Virtueller Versuch', subtitle: 'Messung (1) und (2)',
+        title: 'Optional: Virtueller Versuch', subtitle: 'Messung (1) und (2)',
         blocks: [
             { type: 'text', html: p6.runText1a },
             { type: 'text', html: p6.runText1b },
@@ -214,7 +214,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p6-virtual-run', page: 2,
-        title: 'Virtueller Versuch', subtitle: 'Messung (3) und (4)',
+        title: 'Optional: Virtueller Versuch', subtitle: 'Messung (3) und (4)',
         blocks: [
             { type: 'text', html: p6.runText2a },
             { type: 'question', questionId: 'p6-virtual-run-1-dauer' },
@@ -222,7 +222,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p6-virtual-run', page: 3,
-        title: 'Virtueller Versuch', subtitle: 'Auswerten',
+        title: 'Optional: Virtueller Versuch', subtitle: 'Auswerten',
         blocks: [
             { type: 'text', html: p6.runText3a },
             { type: 'runTable' },
@@ -233,7 +233,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p6-virtual-run', page: 4,
-        title: 'Virtueller Versuch', subtitle: 'Freie Simulation',
+        title: 'Optional: Virtueller Versuch', subtitle: 'Freie Simulation',
         blocks: [
             { type: 'text', html: p6.runText4a },
         ],

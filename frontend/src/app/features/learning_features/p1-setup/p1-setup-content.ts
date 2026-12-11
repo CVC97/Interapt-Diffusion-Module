@@ -18,7 +18,7 @@ export const setupText1c = `
     <strong>Was den Versuch schwierig macht:</strong> Die Diffusion ist langsam. Der ganze Versuch dauert fast zwei Stunden,
     und mit bloßem Auge sehen Sie die Farbgrenze kaum wandern. Gemessen wird außerdem indirekt: Sie messen nicht, wie viel
     Farbstoff an einer Stelle ist, sondern <em>wo</em> eine bestimmte Konzentration liegt. Das Lernmodul geht deshalb in
-    Schritten vor: vom einzelnen Teilchen über das Konzentrationsprofil zum Messprinzip, und zum Schluss führen Sie den
+    Schritten vor: vom einzelnen Teilchen über das Konzentrationsprofil zur Messung. Wer möchte, führt zum Schluss den
     ganzen Versuch einmal virtuell durch.
 `;
 

@@ -20,7 +20,7 @@
         <!-- Learning path -->
         <div class="seg-list">
             @for (seg of segments; track seg.id) {
-                <ng-container *ngTemplateOutlet="segmentBlock; context: { $implicit: seg }"></ng-container>
+                <ng-container *ngTemplateOutlet="segmentBlock; context: { $implicit: seg, plain: false }"></ng-container>
             }
         </div>
 
@@ -51,31 +51,44 @@
             </div>
         }
 
+        <!-- Optional: off the line, without a marker; outside dev mode only while open -->
+        @if (hasVisibleOptional) {
+            <div class="nav-group-title">Optional</div>
+            @for (seg of optionalSegments; track seg.id) {
+                @if (isOptionalVisible(seg)) {
+                    <ng-container *ngTemplateOutlet="segmentBlock; context: { $implicit: seg, plain: true }"></ng-container>
+                }
+            }
+        }
+
     </div>
 
     <!-- Glossar (and Markierungen): pinned to the bottom of the column -->
     <app-side-dock placement="nav"></app-side-dock>
 </nav>
 
-<ng-template #segmentBlock let-seg>
+<ng-template #segmentBlock let-seg let-plain="plain">
     <button class="nav-row"
+        [class.nav-row--plain]="plain"
         [class.nav-row--sub]="seg.sub"
         [class.nav-row--open]="canOpenSegment(seg)"
         [class.nav-row--active]="activeSegment === seg.id"
         [attr.aria-current]="activeSegment === seg.id ? 'step' : null"
         [disabled]="!canOpenSegment(seg)"
         (click)="onSegmentClick(seg)">
-        <span class="nav-marker" aria-hidden="true">
-            @if (seg.icon) {
-                <svg viewBox="0 0 16 16"><path [attr.d]="seg.icon"/></svg>
-            } @else {
-                {{ seg.number }}
-            }
-        </span>
+        @if (!plain) {
+            <span class="nav-marker" aria-hidden="true">
+                @if (seg.icon) {
+                    <svg viewBox="0 0 16 16"><path [attr.d]="seg.icon"/></svg>
+                } @else {
+                    {{ seg.number }}
+                }
+            </span>
+        }
         {{ seg.label }}
     </button>
     @if (activeSegment === seg.id) {
-        <div class="seg-dropdown">
+        <div class="seg-dropdown" [class.seg-dropdown--plain]="plain">
             @for (sub of seg.subpages; track sub.route + (sub.queryParams?.['page'] ?? '')) {
                 <button class="sub-btn"
                     [class.sub-btn--open]="canOpen(sub)"

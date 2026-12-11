@@ -106,7 +106,7 @@ The virtual run's readings are **not** sent: they stay in `localStorage` (design
 
 - **storage-prefix.ts:** `'diffusion:'` and `MODULE_NAME = 'diffusion'`; unique, because all modules share one origin and one `localStorage`
 - **virtual-run.ts:** the student's virtual run, per student in `localStorage`; the number question's reference D
-- **effort-units.ts:** p2, p3, p4 and p6 are rated
+- **effort-units.ts:** p2, p3 and the optional p6 are rated (only the numbered chapters, and p6 when taken)
 - **summary.service.ts:** labels and page totals; puts the run's readings into the report
 - **learning-report-registry.ts:** every sub-page's blocks for the report, including `runTable`
 
@@ -118,7 +118,7 @@ Everything else is the shared frame, as in the precession module's README.
 A page is a component extending `LearningPage` (`features/learning_features/learning-page.ts`) with its `<page>-content.ts` and `<page>-questions.ts`; it uses the shared `learning-page.css`. Each question is one line in the template: `<app-question [questionId]="q.questionN.questionId" [def]="q.questionN" (answered)="onAnswered('questionN', $event)" />`. Then:
 
 1. Route in `app.routes.ts`
-2. Segment and sub-pages in `SEGMENTS` (`shared/nav-bar/segments.ts`); `segmentFromUrl()` finds it by its route
+2. Segment and sub-pages in `SEGMENTS` (`shared/nav-bar/segments.ts`), or in `OPTIONAL_SEGMENTS` for a page off the line; `segmentFromUrl()` finds it by any of its routes (a chapter may span two: then `PAGE_OFFSETS` in `summary.service.ts`)
 3. Tracking ID in `MODULE_LABELS`, route in `PAGE_LABELS` and `PAGE_TOTALS` (`summary.service.ts`)
 4. One `PAGE_REGISTRY` entry per sub-page, blocks in the template's order (`learning-report-registry.ts`)
 5. An entry in `PAGES` of `learning-question-feedback.spec.ts`, and the content module in `CONTENT` there (the spoiler checks read it)
@@ -136,10 +136,9 @@ Conventions: routes `learning/p<n>-<name>`, tracking IDs `p<n>-<name>-module`, q
 | 1 | `p1-setup` | Einstieg: Versuchsaufbau | Einführung · Komponenten · Messprogramm | — | 5 |
 | 2 ★ | `p2-random-walk` | Diffusion im Teilchenbild | Brownsche Bewegung · Der Nettostrom · Wie weit in welcher Zeit? | `p2-walk`, `p2-flow`, `p2-spread` | 6 |
 | 3 ★ | `p3-fick` | Ficksche Gesetze | Fluss und Bilanz · Die Lösung · Das Profil im Zeitverlauf · Von der Steigung zu D | `p3-profile` | 9 |
-| 4 ★ | `p4-bridge` | Messprinzip | Licht und Konzentration · Die Messbrücke · Abgleichen | `p4-bridge` | 5 |
-| ⏱ | `p5-measurement` | Messstrategie | Zwei Küvetten, zwei Stoppuhren · Das Profil messen | — | 5 |
-| 6 ★ | `p6-virtual-run` | Virtueller Versuch | Messung (1) und (2) · Messung (3) und (4) · Auswerten · Freie Simulation | `p6-run-1`, `p6-run-2`, `p6-free` | 2 |
+| ⏱ | `p4-bridge` + `p5-measurement` | Die Messung | Licht und Konzentration · Die Messbrücke · Abgleichen · Zwei Küvetten, zwei Stoppuhren · Das Profil messen | `p4-bridge` | 10 |
 | — | `target/tar-diffusion` | Abschluss | Offene Stellen · Lernpfad | — | — |
+| opt. ★ | `p6-virtual-run` | Virtueller Versuch (optional, off the line) | Messung (1) und (2) · Messung (3) und (4) · Auswerten · Freie Simulation | `p6-run-1`, `p6-run-2`, `p6-free` | 2 |
 
 ★ effort rating after the chapter. 32 questions in all: single and multiple choice, one labelling task (`p1-setup-2-aufbau-beschriften`) and one number question (`p6-virtual-run-2-d`).
 

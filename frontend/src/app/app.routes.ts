@@ -29,8 +29,8 @@ export const routes: Routes = [
     { path: 'learning/p1-setup',           component: P1Setup,             title: 'Einstieg: Versuchsaufbau' },
     { path: 'learning/p2-random-walk',     component: P2RandomWalk,        title: 'Diffusion im Teilchenbild' },
     { path: 'learning/p3-fick',            component: P3Fick,              title: 'Ficksche Gesetze' },
-    { path: 'learning/p4-bridge',          component: P4Bridge,            title: 'Messprinzip' },
-    { path: 'learning/p5-measurement',     component: P5Measurement,       title: 'Messstrategie' },
+    { path: 'learning/p4-bridge',          component: P4Bridge,            title: 'Die Messung' },
+    { path: 'learning/p5-measurement',     component: P5Measurement,       title: 'Die Messung' },
     { path: 'learning/p6-virtual-run',     component: P6VirtualRun,        title: 'Virtueller Versuch' },
 
     // target pages
