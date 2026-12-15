@@ -34,9 +34,9 @@ Eine Bewegung aus vielen Schritten in zufälliger Richtung, jeder unabhängig vo
 Im Mittel bleibt das Teilchen am Startort, aber seine Streuung wächst. Nach $N$ Schritten der Länge $\\ell$ ist das
 mittlere Verschiebungsquadrat $N\\ell^2$, die typische Entfernung also $\\sqrt{N}\\,\\ell$: proportional zur Wurzel der Schrittzahl
 und damit der Zeit. In einer Richtung gilt mit dem
-<a data-glossary="diffusion-coefficient" class="glossary-link">Diffusionskoeffizienten</a>
+Diffusionskoeffizienten
 $$\\langle \\Delta x^2 \\rangle = 2Dt.$$
-Die <a data-glossary="brownian-motion" class="glossary-link">Brownsche Bewegung</a> der Moleküle ist eine solche
+Die Brownsche Bewegung der Moleküle ist eine solche
 Zufallsbewegung, und viele davon zusammen ergeben die Diffusion.
         `);
     }

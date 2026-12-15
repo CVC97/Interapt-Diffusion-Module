@@ -33,7 +33,7 @@ Ein Graufilter (Neutraldichtefilter) schwächt Licht aller Farben um denselben F
         this.greyFilterFormulaText = this.sanitizer.bypassSecurityTrustHtml(`
 Im Versuch gibt es fünf Graufilter, beschriftet mit $c/c_0 = 1/2,\\ 1/4,\\ 1/8,\\ 1/16,\\ 1/32$. Jeder lässt so viel Licht
 durch wie die Küvette an einer Stelle, an der der Farbstoff diese Konzentration hat. Mit dem Filter im Strahl wird die
-<a data-glossary="wheatstone-bridge" class="glossary-link">Messbrücke</a> abgeglichen; zeigt sie später ohne Filter
+Messbrücke abgeglichen; zeigt sie später ohne Filter
 wieder null, fällt der Lichtstreifen durch genau diese Konzentration.<br><br>
 Die Beschriftung nennt eine Konzentration, keinen Bruchteil des Lichts: Der Filter $c_0/8$ lässt nicht ein Achtel des
 Lichts durch.

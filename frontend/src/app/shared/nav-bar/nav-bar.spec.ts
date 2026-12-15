@@ -79,7 +79,7 @@ describe('NavBar', () => {
         expect(row('Ficksche Gesetze').classList).toContain('nav-row--active');
         expect(row('(2/4)').getAttribute('aria-current')).toBe('page');
         expect(row('(1/4)').getAttribute('aria-current')).toBeNull();
-        expect(row('Teilchenbild').getAttribute('aria-current')).toBeNull();
+        expect(row('Teilchenmodell').getAttribute('aria-current')).toBeNull();
     });
 
     it('numbers the segments in the markers, not in the labels', async () => {

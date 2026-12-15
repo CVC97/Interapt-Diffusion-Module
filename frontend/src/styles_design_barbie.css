@@ -75,13 +75,13 @@
     border-radius: 999px;
 }
 
-[data-design="barbie"] .button-container > .btn:not(.btn-back):not(:disabled) {
+[data-design="barbie"] .button-container > .btn:not(.btn-back, .btn-quiet):not(:disabled) {
     color: #ffffff;
     background: var(--b-pink);
     border-color: var(--b-pink);
 }
 
-[data-design="barbie"] .button-container > .btn:not(.btn-back):hover:not(:disabled) {
+[data-design="barbie"] .button-container > .btn:not(.btn-back, .btn-quiet):hover:not(:disabled) {
     color: #ffffff;
     background: var(--b-pink-deep);
     border-color: var(--b-pink-deep);

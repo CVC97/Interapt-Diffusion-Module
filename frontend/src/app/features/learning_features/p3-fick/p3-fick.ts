@@ -14,7 +14,7 @@ import * as questions from './p3-fick-questions';
 export class P3Fick extends LearningPage {
     readonly moduleId = 'p3-fick-module';
     readonly pageCount = 4;
-    readonly back = { route: '/learning/p2-random-walk', page: '3', label: 'Zurück zum Teilchenbild' };
+    readonly back = { route: '/learning/p2-random-walk', page: '3', label: 'Zurück zum Teilchenmodell' };
     readonly forward = { route: '/learning/p4-bridge', label: 'Weiter zur Messung' };
     override readonly effortUnit = 'p3-fick';
     protected readonly content = content;

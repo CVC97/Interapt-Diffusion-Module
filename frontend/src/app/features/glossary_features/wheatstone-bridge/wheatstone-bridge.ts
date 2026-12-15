@@ -37,9 +37,9 @@ und durch den Strommesser fließt kein Strom. Mit den Widerständen $R_1, R_2$ d
 lautet diese Abgleichbedingung
 $$\\frac{R_1}{R_2} = \\frac{R_3}{R_4}.$$
 Die Spannung selbst kommt darin nicht vor. Im Versuch besteht die Brücke aus dem
-<a data-glossary="photoresistor" class="glossary-link">Photowiderstand</a> PW, einem festen Widerstand $R$ und einem
+Photowiderstand PW, einem festen Widerstand $R$ und einem
 Potenziometer PO, dessen zwei Teile das zweite Paar bilden. Sie wird als
-<a data-glossary="null-method" class="glossary-link">Nullmethode</a> benutzt.
+Nullmethode benutzt.
         `);
     }
 }

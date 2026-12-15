@@ -134,7 +134,7 @@ Conventions: routes `learning/p<n>-<name>`, tracking IDs `p<n>-<name>-module`, q
 | # | Route | Chapter | Sub-pages | Simulation | Questions |
 |---|---|---|---|---|---|
 | 1 | `p1-setup` | Einstieg: Versuchsaufbau | Einführung · Komponenten · Messprogramm | — | 5 |
-| 2 ★ | `p2-random-walk` | Diffusion im Teilchenbild | Brownsche Bewegung · Der Nettostrom · Wie weit in welcher Zeit? | `p2-walk`, `p2-flow`, `p2-spread` | 6 |
+| 2 ★ | `p2-random-walk` | Diffusion im Teilchenmodell | Brownsche Bewegung · Der Nettostrom · Wie weit in welcher Zeit? | `p2-walk`, `p2-flow`, `p2-spread` | 6 |
 | 3 ★ | `p3-fick` | Ficksche Gesetze | Fluss und Bilanz · Die Lösung · Das Profil im Zeitverlauf · Von der Steigung zu D | `p3-profile` | 9 |
 | ⏱ | `p4-bridge` + `p5-measurement` | Die Messung | Licht und Konzentration · Die Messbrücke · Abgleichen · Zwei Küvetten, zwei Stoppuhren · Das Profil messen | `p4-bridge` | 10 |
 | — | `target/tar-diffusion` | Abschluss | Offene Stellen · Lernpfad | — | — |

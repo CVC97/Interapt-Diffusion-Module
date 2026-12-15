@@ -679,6 +679,28 @@ button.btn.btn-quiet:hover:not(:disabled) {
     border-color: var(--border-soft);
 }
 
+/* An optional extra above the page's "Weiter" (Pohl: the simulation after the theory; Diffusion: the virtual run).
+   After the log-in page's guest block: muted text and the quiet button, no card, no headline. Between two thin lines;
+   the button below the text, on the right, exactly as wide as the "Weiter" under it. */
+.optional-offer {
+    margin-top: 2.5rem;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--border-soft);
+}
+.optional-offer > p {
+    margin: 0;
+    color: var(--text-muted);
+}
+.optional-offer > button.btn {
+    display: block;
+    width: calc(50% - 0.75rem);
+    margin: 1rem 0 0 auto;
+}
+.optional-offer > button.btn,
+.button-container > button.btn-quiet {
+    box-shadow: none;
+}
+
 /* MathJax \class{mjx-formula-hom/inhom}{} — theme-aware formula term coloring */
 .mjx-formula-hom,
 .mjx-formula-hom * { color: var(--formula-hom) !important; }
@@ -785,6 +807,10 @@ mjx-container[display="true"] {
     .button-container > button:last-of-type,
     .button-container > button.btn-back {
         margin: 0;
+    }
+
+    .optional-offer > button.btn {
+        width: 100%;
     }
 
     .button-container {

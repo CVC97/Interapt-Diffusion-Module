@@ -14,7 +14,7 @@ export class P1Setup extends LearningPage {
     readonly moduleId = 'p1-setup-module';
     readonly pageCount = 3;
     readonly back = null;
-    readonly forward = { route: '/learning/p2-random-walk', label: 'Weiter zum Teilchenbild' };
+    readonly forward = { route: '/learning/p2-random-walk', label: 'Weiter zum Teilchenmodell' };
     protected readonly content = content;
     readonly questions = questions;
     readonly q = questions;

@@ -37,7 +37,7 @@ $$I = I_0 \\cdot 10^{-\\varepsilon\\, c\\, d},$$
 mit der Konzentration $c$, der Schichtdicke $d$ und einem Stoffwert $\\varepsilon$. Der Exponent $A = \\varepsilon c d$ heißt
 Extinktion oder Absorbanz.<br><br>
 Im Versuch kommt es auf die Form des Gesetzes nicht an: Wichtig ist nur, dass zu jeder Konzentration genau eine
-Lichtstärke gehört. Ein <a data-glossary="grey-filter" class="glossary-link">Graufilter</a> mit derselben Schwächung
+Lichtstärke gehört. Ein Graufilter mit derselben Schwächung
 steht dann für diese Konzentration.
         `);
     }

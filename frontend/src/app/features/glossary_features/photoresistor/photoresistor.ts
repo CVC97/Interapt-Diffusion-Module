@@ -37,7 +37,7 @@ bewegliche Ladungsträger und desto kleiner der Widerstand. Der Zusammenhang ist
 $R \\propto I^{-\\gamma}$ mit $\\gamma$ etwas unter 1, und er hängt vom Exemplar und von der Temperatur ab. Außerdem reagiert
 ein Photowiderstand mit einer Verzögerung von Millisekunden bis Sekunden.<br><br>
 Für eine genaue Messung der Lichtstärke ist er deshalb ungeeignet, für einen Vergleich aber gut: In der
-<a data-glossary="null-method" class="glossary-link">Nullmethode</a> zählt nur, ob zweimal dasselbe Licht auf ihn fällt.
+Nullmethode zählt nur, ob zweimal dasselbe Licht auf ihn fällt.
         `);
     }
 }

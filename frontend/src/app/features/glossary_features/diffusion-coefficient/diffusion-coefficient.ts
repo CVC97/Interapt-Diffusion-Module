@@ -32,7 +32,7 @@ $\\mathrm{m^2/s}$.
         `);
 
         this.diffusionCoefficientFormulaText = this.sanitizer.bypassSecurityTrustHtml(`
-Er steht im <a data-glossary="ficks-laws" class="glossary-link">1. Fickschen Gesetz</a> als Faktor zwischen
+Er steht im 1. Fickschen Gesetz als Faktor zwischen
 Konzentrationsgefälle und Strom, $j = -D\\,\\partial c/\\partial x$. Für die Bewegung eines einzelnen Teilchens bedeutet er:
 Das mittlere Verschiebungsquadrat in einer Richtung wächst wie
 $$\\langle \\Delta x^2 \\rangle = 2Dt.$$

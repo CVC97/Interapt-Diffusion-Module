@@ -65,10 +65,10 @@ export const PAGE_REGISTRY: PageDefinition[] = [
         ],
     },
 
-    // ── 2: Diffusion im Teilchenbild ──────────────────────────────────────
+    // ── 2: Diffusion im Teilchenmodell ──────────────────────────────────────
     {
         route: '/learning/p2-random-walk', page: 1,
-        title: '[2] Diffusion im Teilchenbild', subtitle: 'Brownsche Bewegung',
+        title: '[2] Diffusion im Teilchenmodell', subtitle: 'Brownsche Bewegung',
         blocks: [
             { type: 'text', html: p2.walkText1a },
             { type: 'text', html: p2.walkText1b },
@@ -79,7 +79,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p2-random-walk', page: 2,
-        title: '[2] Diffusion im Teilchenbild', subtitle: 'Der Nettostrom',
+        title: '[2] Diffusion im Teilchenmodell', subtitle: 'Der Nettostrom',
         blocks: [
             { type: 'text', html: p2.walkText2a },
             { type: 'question', questionId: 'p2-random-walk-3-nettostrom' },
@@ -89,7 +89,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p2-random-walk', page: 3,
-        title: '[2] Diffusion im Teilchenbild', subtitle: 'Wie weit in welcher Zeit?',
+        title: '[2] Diffusion im Teilchenmodell', subtitle: 'Wie weit in welcher Zeit?',
         blocks: [
             { type: 'text', html: p2.walkText3a },
             { type: 'question', questionId: 'p2-random-walk-5-erwartung' },

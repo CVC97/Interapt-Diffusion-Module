@@ -27,11 +27,10 @@
                 <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
                 <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
                 <p [innerHTML]="html['measureText2b']"></p>
-                <section class="optional-offer" aria-labelledby="optional-offer-title">
-                    <h2 id="optional-offer-title" class="optional-offer-title">Optional: Virtueller Versuch</h2>
+                <div class="optional-offer">
                     <p [innerHTML]="html['measureText2c']"></p>
-                    <button class="btn" (click)="openVirtualRun()">Zum virtuellen Versuch →</button>
-                </section>
+                    <button class="btn btn-quiet" (click)="openVirtualRun()">Zum virtuellen Versuch →</button>
+                </div>
             }
         </div>
 

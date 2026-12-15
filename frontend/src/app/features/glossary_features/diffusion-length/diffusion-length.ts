@@ -33,7 +33,7 @@ Die typische Strecke, über die sich ein Stoff in der Zeit $t$ durch Diffusion a
         this.diffusionLengthFormulaText = this.sanitizer.bypassSecurityTrustHtml(`
 Für eine Zufallsbewegung in einer Richtung ist die Streuung der Teilchen $\\sqrt{\\langle \\Delta x^2 \\rangle} = \\sqrt{2Dt}$.
 Im Profil zweier überschichteter Flüssigkeiten steht dagegen $\\sqrt{4Dt}$ im Argument der
-<a data-glossary="error-function" class="glossary-link">Fehlerfunktion</a>. Beide Ausdrücke unterscheiden sich nur um den
+Fehlerfunktion. Beide Ausdrücke unterscheiden sich nur um den
 Faktor $\\sqrt{2}$; welcher gemeint ist, sollte man dazusagen.<br><br>
 Entscheidend ist die Wurzel: Die doppelte Strecke braucht die vierfache Zeit. Zucker breitet sich in ruhigem Wasser
 durch Diffusion allein in einem Tag nur rund einen Zentimeter weit aus; deshalb rührt man um.

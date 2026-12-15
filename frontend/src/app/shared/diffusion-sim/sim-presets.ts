@@ -116,7 +116,7 @@ export const SIM_PRESETS: Record<string, SimEmbedConfig> = {
         views: ['dots'],
         values: { ...START },
         show: { ...HIDE_ALL, counter: true },
-        controls: [ZEITRAFFER_WALK, { kind: 'switch', show: 'trace', label: 'Teilchen verfolgen' }, { kind: 'switch', show: 'counter', label: 'Zähler' }],
+        controls: [ZEITRAFFER_WALK, { kind: 'switch', show: 'trace', label: 'Teilchen verfolgen' }],
         gate: p => p.simTime >= 10 * MIN,
         gateHint: 'Weiter geht es, sobald in der Simulation 10 Minuten vergangen sind.',
     },

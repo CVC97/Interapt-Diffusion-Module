@@ -34,10 +34,10 @@ Anzeigegerät null zeigt.
         this.nullMethodFormulaText = this.sanitizer.bypassSecurityTrustHtml(`
 Das Anzeigegerät muss dann nicht geeicht sein: Es muss nur zuverlässig erkennen, ob ein Unterschied besteht.
 Bekannte Beispiele sind die Balkenwaage (Gleichgewicht mit Gewichtsstücken) und die
-<a data-glossary="wheatstone-bridge" class="glossary-link">Wheatstonesche Messbrücke</a>.<br><br>
-Im Versuch dient der <a data-glossary="grey-filter" class="glossary-link">Graufilter</a> als Vergleich: Die Brücke wird
+Wheatstonesche Messbrücke.<br><br>
+Im Versuch dient der Graufilter als Vergleich: Die Brücke wird
 mit ihm abgeglichen, danach wird die Küvette verschoben, bis wieder null angezeigt wird. Weder die Kennlinie des
-<a data-glossary="photoresistor" class="glossary-link">Photowiderstands</a> noch die Eichung des Strommessers gehen
+Photowiderstands noch die Eichung des Strommessers gehen
 in das Ergebnis ein.
         `);
     }

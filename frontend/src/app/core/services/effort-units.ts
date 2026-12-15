@@ -4,7 +4,7 @@
 // (Carlo, 2026-12-11): not Versuchsaufbau (p1, a guide) and not Die Messung (p4 + p5, unnumbered). The optional virtual
 // run (p6) is rated as one unit when taken (decision D4).
 export const EFFORT_UNITS: Record<string, string> = {
-    'p2-random-walk': 'Diffusion im Teilchenbild',
+    'p2-random-walk': 'Diffusion im Teilchenmodell',
     'p3-fick': 'Ficksche Gesetze',
     'p6-virtual-run': 'Virtueller Versuch',
 };

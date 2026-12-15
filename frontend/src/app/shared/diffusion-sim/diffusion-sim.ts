@@ -5,7 +5,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { SimGateService } from '../../core/services/sim-gate';
 import { VirtualRunService } from '../../core/services/virtual-run';
-import { Rng, Walkers, concentration, initWalkers, layeringOffset, levelPosition, meanSquareDisplacement, seededRng, stepWalkers } from './diffusion-model';
+import { COUNT_INTERVAL, Rng, Walkers, concentration, countCrossings, initWalkers, layeringOffset, levelPosition, meanSquareDisplacement, seededRng, stepWalkers } from './diffusion-model';
 import {
     ChartView, Series, drawChart, drawCuvette, drawDots, drawErf, drawMeter, drawProfileVertical, setupCanvas,
 } from './diffusion-draw';
@@ -73,6 +73,7 @@ export class DiffusionSim implements OnInit, AfterViewInit, OnDestroy {
     // walk
     private rng: Rng = seededRng(1);
     private walkers: Walkers | null = null;
+    private untilCount = COUNT_INTERVAL;    // simulated seconds to the next count of the crossings
     private traced = 0;
     private trace: { x: number; y: number }[] = [];
     private msd: [number, number][] = [];
@@ -138,6 +139,7 @@ export class DiffusionSim implements OnInit, AfterViewInit, OnDestroy {
             case 'walk': {
                 this.rng = seededRng(Math.floor(Math.random() * 2 ** 31));
                 this.walkers = initWalkers(WALKERS, WALK_DOMAIN, this.rng);
+                this.untilCount = COUNT_INTERVAL;
                 // trace a dot that starts just above the interface: it has the best chance to cross it
                 let best = 0;
                 for (let i = 0; i < WALKERS; i++) if (Math.abs(this.walkers.x[i] + 0.4) < Math.abs(this.walkers.x[best] + 0.4)) best = i;
@@ -209,10 +211,15 @@ export class DiffusionSim implements OnInit, AfterViewInit, OnDestroy {
             case 'walk': {
                 let remaining = dt * v.timeScale;
                 while (remaining > 0 && this.walkers) {
-                    const h = Math.min(remaining, 5);
+                    const h = Math.min(remaining, 5, this.untilCount);
                     stepWalkers(this.walkers, h, LAB.D_SCRIPT, WALK_DOMAIN, this.rng);
                     this.progress.simTime += h;
                     remaining -= h;
+                    this.untilCount -= h;
+                    if (this.untilCount <= 0) {
+                        countCrossings(this.walkers);
+                        this.untilCount = COUNT_INTERVAL;
+                    }
                 }
                 if (this.walkers) {
                     const i = this.traced;

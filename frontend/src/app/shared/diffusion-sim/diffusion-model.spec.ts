@@ -1,5 +1,5 @@
 import {
-    bandIntensity, concentration, concentrationBounded, erf, erfInv, initWalkers, layeringOffset, levelPosition,
+    COUNT_INTERVAL, bandIntensity, concentration, concentrationBounded, countCrossings, erf, erfInv, initWalkers, layeringOffset, levelPosition,
     meanSquareDisplacement, needle, nullPosition, quantize, seededRng, stepWalkers, transmission, walkerDensity,
 } from './diffusion-model';
 import { FILTERS, LAB } from './lab-values';
@@ -142,11 +142,35 @@ describe('diffusion model', () => {
             }
         });
 
-        it('counts more crossings down than up, though every step is equally likely either way', () => {
-            const rng = seededRng(3);
-            const w = initWalkers(3000, domain, rng);
-            for (let t = 0; t < 10 * MIN; t += 1) stepWalkers(w, 1, D, domain, rng);
-            expect(w.crossedDown).toBeGreaterThan(w.crossedUp);
+        // the counter after 10 min (the gate of p2-flow), over 20 runs
+        const crossings = (dt: number) => {
+            let down = 0, up = 0;
+            for (let seed = 1; seed <= 20; seed++) {
+                const rng = seededRng(seed);
+                const w = initWalkers(3000, domain, rng);
+                for (let t = dt; t <= 10 * MIN; t += dt) {
+                    stepWalkers(w, dt, D, domain, rng);
+                    if (t % COUNT_INTERVAL === 0) countCrossings(w);
+                }
+                expect(w.crossedDown - w.crossedUp).toBe(w.x.filter(x => x >= 0).length);
+                down += w.crossedDown / 20;
+                up += w.crossedUp / 20;
+            }
+            return { down, up };
+        };
+
+        it('counts clearly more crossings down than up, though every step is equally likely either way', () => {
+            const { down, up } = crossings(2);
+            expect(down / up).toBeGreaterThan(1.3);
+            // the net flow through the line: dots per mm × √(Dt/π)
+            const net = (3000 / -domain.top) * Math.sqrt((D * 10 * MIN) / Math.PI);
+            expect(Math.abs(down - up - net) / net).toBeLessThan(0.15);
+        });
+
+        it('counts the same whatever the time step (the frame rate)', () => {
+            const fine = crossings(2), coarse = crossings(5);
+            expect(Math.abs(fine.down / coarse.down - 1)).toBeLessThan(0.1);
+            expect(Math.abs(fine.up / coarse.up - 1)).toBeLessThan(0.1);
         });
 
         it('repeats with the same seed', () => {

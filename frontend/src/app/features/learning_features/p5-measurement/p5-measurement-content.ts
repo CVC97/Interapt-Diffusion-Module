@@ -46,7 +46,6 @@ export const measureText2b = `
 
 // the offer of the optional virtual run (not in the report: it is a way, not content)
 export const measureText2c = `
-    Wenn Sie möchten, können Sie den ganzen Versuch vorab einmal virtuell durchführen: Sie messen mit simulierten Daten
-    wie im Labor und werten Ihre Messwerte selbst aus. Für den Versuch brauchen Sie das nicht. Mit „Weiter zum Abschluss“
-    ist das Lernmodul beendet, und auch vom Abschluss aus können Sie den virtuellen Versuch später noch öffnen.
+    Optional können Sie den Versuch vorab virtuell durchführen und Ihre simulierten Messwerte selbst auswerten. Für die
+    Vorbereitung ist das nicht nötig. Sie können das auch später vom Abschluss aus tun.
 `;

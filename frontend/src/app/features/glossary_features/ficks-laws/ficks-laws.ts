@@ -35,7 +35,7 @@ Die beiden Grundgleichungen der Diffusion, aufgestellt 1855 von Adolf Fick.
 proportional zum Gefälle,
 $$j = -D\\,\\frac{\\partial c}{\\partial x} \\qquad\\text{bzw.}\\qquad \\vec{j} = -D\\,\\nabla c.$$
 <strong>2. Ficksches Gesetz:</strong> Zusammen mit der
-<a data-glossary="continuity-equation" class="glossary-link">Kontinuitätsgleichung</a> folgt, wie sich die Konzentration
+Kontinuitätsgleichung folgt, wie sich die Konzentration
 mit der Zeit ändert:
 $$\\frac{\\partial c}{\\partial t} = D\\,\\frac{\\partial^2 c}{\\partial x^2} \\qquad\\text{bzw.}\\qquad \\frac{\\partial c}{\\partial t} = D\\,\\Delta c.$$
 Die zweite Form gilt, wenn $D$ nicht von der Konzentration abhängt. Dieselbe Gleichung beschreibt die Wärmeleitung, mit

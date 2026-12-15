@@ -34,9 +34,9 @@ beobachtete sie 1827 unter dem Mikroskop an winzigen Teilchen in Wasser.
         this.brownianMotionFormulaText = this.sanitizer.bypassSecurityTrustHtml(`
 Albert Einstein erklärte sie 1905: Die Teilchen werden von allen Seiten von den Molekülen der Flüssigkeit gestoßen,
 die sich wegen ihrer Temperatur ständig bewegen. Die Stöße heben sich im Mittel auf, schwanken aber zufällig, und so
-führt das Teilchen eine <a data-glossary="random-walk" class="glossary-link">Zufallsbewegung</a> aus.<br><br>
+führt das Teilchen eine Zufallsbewegung aus.<br><br>
 Für die Moleküle eines gelösten Stoffs gilt dasselbe. Ihre Brownsche Bewegung ist die einzige Ursache der
-<a data-glossary="diffusion" class="glossary-link">Diffusion</a>: Es gibt keine Kraft, die sie in eine Richtung treibt.
+Diffusion: Es gibt keine Kraft, die sie in eine Richtung treibt.
         `);
     }
 }

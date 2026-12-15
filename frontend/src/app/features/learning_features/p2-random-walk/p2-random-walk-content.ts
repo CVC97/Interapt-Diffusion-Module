@@ -28,8 +28,10 @@ export const walkText1c = `
 export const walkText2a = `
     Jedes Teilchen springt mit gleicher Wahrscheinlichkeit nach oben wie nach unten. Trotzdem breitet sich der Farbstoff
     insgesamt nach unten aus.<br><br>
-    <strong>Aufgabe:</strong> Schalten Sie den „Zähler“ ein. Er zählt, wie oft Punkte die ursprüngliche Grenzfläche nach unten
-    und wie oft nach oben überqueren. Lassen Sie die Simulation mindestens 10 Minuten laufen.
+    <strong>Aufgabe:</strong> Lassen Sie die Simulation mindestens 10 Minuten laufen und vergleichen Sie die beiden Zahlen
+    des Zählers an der Grenzfläche. Er prüft alle 30 Sekunden (Zeit $t$ in der Simulation), welche Punkte seit der letzten
+    Prüfung die Seite der ursprünglichen Grenzfläche gewechselt haben, und zählt die Wechsel nach unten und nach oben
+    jeweils zusammen.
 `;
 
 export const walkText2b = `

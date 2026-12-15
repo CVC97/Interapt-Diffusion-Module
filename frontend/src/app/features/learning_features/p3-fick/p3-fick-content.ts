@@ -34,8 +34,10 @@ export const fickText2a = `
     $$c(u,t) = \\frac{c_0}{2}\\left[1 - \\mathrm{erf}\\!\\left(\\frac{u}{\\sqrt{4Dt}}\\right)\\right].$$
     Darin steht die <a data-glossary="error-function" class="glossary-link">Gaußsche Fehlerfunktion</a>
     $$\\mathrm{erf}(y) = \\frac{2}{\\sqrt{\\pi}}\\int_0^y e^{-v^2}\\,\\mathrm{d}v.$$
-    Sie ist die Fläche unter einer Glockenkurve, steigt von $\\mathrm{erf}(0) = 0$ gegen $1$ und ist ungerade:
-    $\\mathrm{erf}(-y) = -\\mathrm{erf}(y)$.
+    <strong>Gauß-Funktion und Fehlerfunktion sind nicht dasselbe:</strong> Die Gauß-Funktion $e^{-v^2}$ steht unter dem
+    Integral. Sie hat ihr Maximum bei $0$ und fällt nach beiden Seiten auf null ab. Richtig normiert ist sie die Dichte der
+    Normalverteilung, die Sie aus der Fehlerrechnung kennen. Die Fehlerfunktion ist das Integral darüber: Sie steigt von
+    $-1$ über $\\mathrm{erf}(0) = 0$ bis $1$ und ist ungerade, $\\mathrm{erf}(-y) = -\\mathrm{erf}(y)$.
 `;
 
 export const fickText2b = `
@@ -45,14 +47,14 @@ export const fickText2b = `
 export const fickText2c = `
     Das Skript löst das 2. Ficksche Gesetz mit einer Fouriertransformation. Jede räumliche Welle mit Wellenzahl $k$ im
     Anfangsprofil klingt dabei mit $e^{-k^2Dt}$ ab: kurze Wellen, also scharfe Kanten, verschwinden schnell, lange
-    bleiben. Transformiert man zurück, wird die scharfe Stufe mit einer Glockenkurve der Breite $\\sqrt{2Dt}$
-    verschmiert, und das Integral über diese Glocke ist die Fehlerfunktion.<br><br>
+    bleiben. Transformiert man zurück, wird die scharfe Stufe mit einer Gauß-Funktion der Breite $\\sqrt{2Dt}$
+    verschmiert, und das Integral über diese Gauß-Funktion führt auf die Fehlerfunktion.<br><br>
     Das Skript sagt selbst: Im 2. Semester müssen Sie nicht jeden Schritt nachvollziehen. Entscheidend sind das Ergebnis
     und dass das Problem analytisch lösbar ist.
 `;
 
 export const fickText2d = `
-    <strong>Woher kommt die 4 in $\\sqrt{4Dt}$?</strong> Die Glockenkurve, mit der die Stufe verschmiert wird, ist
+    <strong>Woher kommt die 4 in $\\sqrt{4Dt}$?</strong> Die Gauß-Funktion, mit der die Stufe verschmiert wird, ist
     $e^{-v^2/(4Dt)}$. Ihre Breite (Standardabweichung) ist $\\sqrt{2Dt}$, genau die Ausbreitung
     $\\langle \\Delta x^2 \\rangle = 2Dt$ der Zufallsbewegung aus dem vorigen Kapitel. Die 4 ist also keine andere Physik,
     sondern kommt aus der Schreibweise der Fehlerfunktion, die $e^{-v^2}$ ohne Faktor $\\tfrac12$ im Exponenten verwendet.

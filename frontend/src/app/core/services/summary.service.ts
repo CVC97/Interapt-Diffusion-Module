@@ -69,7 +69,7 @@ export interface SummaryData {
 export class SummaryService {
     private readonly MODULE_LABELS: Record<string, string> = {
         'p1-setup-module':                      '[1] Einstieg: Versuchsaufbau',
-        'p2-random-walk-module':                '[2] Diffusion im Teilchenbild',
+        'p2-random-walk-module':                '[2] Diffusion im Teilchenmodell',
         'p3-fick-module':                       '[3] Ficksche Gesetze',
         'p4-bridge-module':                     'Die Messung: Messprinzip',
         'p5-measurement-module':                'Die Messung: Messstrategie',
@@ -96,7 +96,7 @@ export class SummaryService {
     private readonly PAGE_LABELS: Record<string, string> = {
         '/':                                                            'Startseite: Diffusion',
         '/learning/p1-setup':                                           '[1] Einstieg: Versuchsaufbau',
-        '/learning/p2-random-walk':                                     '[2] Diffusion im Teilchenbild',
+        '/learning/p2-random-walk':                                     '[2] Diffusion im Teilchenmodell',
         '/learning/p3-fick':                                            '[3] Ficksche Gesetze',
         '/learning/p4-bridge':                                          'Die Messung',
         '/learning/p5-measurement':                                     'Die Messung',

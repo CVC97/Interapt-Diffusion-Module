@@ -25,7 +25,7 @@ const sub = (route: string, labels: string[], offset = 0, total = labels.length)
 export const SEGMENTS: SegmentDef[] = [
     { id: 'p1-setup', label: 'Einstieg: Versuchsaufbau', number: 1,
       subpages: sub('/learning/p1-setup', ['Einführung', 'Komponenten', 'Messprogramm']) },
-    { id: 'p2-random-walk', label: 'Diffusion im Teilchenbild', number: 2,
+    { id: 'p2-random-walk', label: 'Diffusion im Teilchenmodell', number: 2,
       subpages: sub('/learning/p2-random-walk', ['Brownsche Bewegung', 'Der Nettostrom', 'Wie weit in welcher Zeit?']) },
     { id: 'p3-fick', label: 'Ficksche Gesetze', number: 3,
       subpages: sub('/learning/p3-fick', ['Fluss und Bilanz', 'Die Lösung', 'Das Profil im Zeitverlauf', 'Von der Steigung zu D']) },

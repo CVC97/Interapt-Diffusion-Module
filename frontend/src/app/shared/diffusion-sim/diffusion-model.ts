@@ -156,7 +156,8 @@ export interface Walkers {
     x: Float64Array;        // vertical, mm, as the profile's x (into the water)
     y: Float64Array;        // horizontal, mm, only for the look
     x0: Float64Array;       // where each started: for the mean square displacement
-    crossedDown: number;    // crossings of the interface x = 0 since the start
+    xCounted: Float64Array; // where each was at the last count (countCrossings)
+    crossedDown: number;    // crossings of the interface x = 0 since the start, from count to count
     crossedUp: number;
 }
 
@@ -173,7 +174,7 @@ export function initWalkers(n: number, domain: WalkDomain, rng: Rng): Walkers {
         x[i] = domain.top * rng();
         y[i] = domain.width * rng();
     }
-    return { x, y, x0: Float64Array.from(x), crossedDown: 0, crossedUp: 0 };
+    return { x, y, x0: Float64Array.from(x), xCounted: Float64Array.from(x), crossedDown: 0, crossedUp: 0 };
 }
 
 const reflect = (v: number, lo: number, hi: number) => (v < lo ? 2 * lo - v : v > hi ? 2 * hi - v : v);
@@ -186,13 +187,25 @@ export function stepWalkers(w: Walkers, dt: number, D: number, domain: WalkDomai
     const s = Math.sqrt(2 * D * dt);
     const sy = s * 0.6;     // sideways only for the look
     for (let i = 0; i < w.x.length; i++) {
-        const before = w.x[i];
-        const after = reflect(before + s * gaussian(rng), domain.top, domain.bottom);
-        if (before < 0 && after >= 0) w.crossedDown++;
-        else if (before >= 0 && after < 0) w.crossedUp++;
-        w.x[i] = after;
+        w.x[i] = reflect(w.x[i] + s * gaussian(rng), domain.top, domain.bottom);
         w.y[i] = reflect(w.y[i] + sy * gaussian(rng), 0, domain.width);
     }
+}
+
+/** simulated seconds between two counts of the crossings */
+export const COUNT_INTERVAL = 30;
+
+/**
+ * Counts the dots that changed sides since the last count. Call it every COUNT_INTERVAL, not every step: a random walk
+ * crosses the line the more often the finer its steps, so a count per step depends on the frame rate, and its large
+ * totals hide the excess. The excess down − up (the net flow) doesn't depend on the interval.
+ */
+export function countCrossings(w: Walkers): void {
+    for (let i = 0; i < w.x.length; i++) {
+        if (w.xCounted[i] < 0 && w.x[i] >= 0) w.crossedDown++;
+        else if (w.xCounted[i] >= 0 && w.x[i] < 0) w.crossedUp++;
+    }
+    w.xCounted.set(w.x);
 }
 
 /** ⟨Δx²⟩ of all dots from their start (in one dimension it grows as 2Dt) */

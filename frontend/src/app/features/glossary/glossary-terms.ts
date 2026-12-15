@@ -63,7 +63,7 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
     {
         slug: 'error-function',
         title: 'Fehlerfunktion (erf)',
-        definition: 'Die Gaußsche Fehlerfunktion erf(y) ist die Fläche unter einer Glockenkurve von 0 bis y, normiert so, dass sie gegen 1 strebt. Sie beschreibt das Profil zweier überschichteter Flüssigkeiten.',
+        definition: 'Die Gaußsche Fehlerfunktion erf(y) ist das Integral der Gauß-Funktion von 0 bis y, normiert so, dass sie gegen 1 strebt. Sie beschreibt das Profil zweier überschichteter Flüssigkeiten.',
         component: ErrorFunction,
     },
     {
