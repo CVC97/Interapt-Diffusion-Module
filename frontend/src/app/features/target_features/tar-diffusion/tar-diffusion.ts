@@ -132,12 +132,6 @@ export class TarDiffusion implements OnInit, OnDestroy {
         this.router.navigate(['/learning/p5-measurement'], { queryParams: { page: '2' } });
     }
 
-    // the optional virtual run, from the Lernpfad (also after the module, e.g. before the lab day)
-    openVirtualRun(): void {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        this.router.navigate(['/learning/p6-virtual-run'], { queryParams: { page: '1' } });
-    }
-
     goReview(): void {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         this.router.navigate([], { relativeTo: this.route, queryParams: { page: '1' } });

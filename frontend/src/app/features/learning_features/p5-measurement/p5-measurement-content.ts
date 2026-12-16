@@ -47,5 +47,5 @@ export const measureText2b = `
 // the offer of the optional virtual run (not in the report: it is a way, not content)
 export const measureText2c = `
     Optional können Sie den Versuch vorab virtuell durchführen und Ihre simulierten Messwerte selbst auswerten. Für die
-    Vorbereitung ist das nicht nötig. Sie können das auch später vom Abschluss aus tun.
+    Vorbereitung ist das nicht nötig.
 `;

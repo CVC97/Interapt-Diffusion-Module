@@ -36,7 +36,7 @@ export const SEGMENTS: SegmentDef[] = [
       ] },
 ];
 
-// Off the line (Pohl's "Optionale Vertiefungen"): reached from Die Messung (5/5) and the Abschluss; in the nav only
+// Off the line (Pohl's "Optionale Vertiefungen"): reached only from Die Messung (5/5); in the nav only
 // while open, or in dev mode. Not on the start page's list.
 export const OPTIONAL_SEGMENTS: SegmentDef[] = [
     { id: 'p6-virtual-run', label: 'Virtueller Versuch',
